@@ -187,6 +187,8 @@ fun EquipmentChips(selected: List<Equipment>, onToggle: (Equipment) -> Unit) {
         Equipment.BARBELL to "Barra",
         Equipment.BENCH to "Banco",
         Equipment.GRIPPERS to "Pinzas",
+        Equipment.TABLE to "Mesa",
+        Equipment.TOWEL to "Toalla",
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Equipment.entries.forEach { eq ->

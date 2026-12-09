@@ -1,76 +1,1823 @@
 {
   "version": 1,
   "notas": {
-    "equipamiento": "Un ejercicio es elegible si TODOS sus items (excepto 'solo_cuerpo') estan en el equipamiento seleccionado por el usuario. 'solo_cuerpo' siempre esta disponible.",
+    "equipamiento": "Un ejercicio es elegible si TODOS sus items (excepto 'solo_cuerpo') estan en el equipamiento seleccionado. 'solo_cuerpo' siempre esta disponible. 'silla','pared','mesa','toalla' son objetos de casa: conviene mostrarlos como chips.",
     "espacio": "minimo = solo un mat; mediano = un par de pasos; amplio = movimiento libre. Un ejercicio de espacio X es elegible si X <= espacio elegido (minimo < mediano < amplio).",
     "tipo": "'reps' usa reps; 'tiempo' usa tiempo_seg (isometricos). duracion_set_seg = tiempo estimado de ejecucion de un set.",
-    "musculos_ids": ["pecho","hombros","biceps","triceps","antebrazos","abdomen","oblicuos","cuadriceps","espalda","trapecios","lumbar","gluteos","isquiotibiales","pantorrillas"],
-    "equipamiento_ids": ["solo_cuerpo","silla","pared","mancuernas","bandas","barra","banco","pinzas"]
+    "musculos_ids": [
+      "pecho",
+      "hombros",
+      "biceps",
+      "triceps",
+      "antebrazos",
+      "abdomen",
+      "oblicuos",
+      "cuadriceps",
+      "espalda",
+      "trapecios",
+      "lumbar",
+      "gluteos",
+      "isquiotibiales",
+      "pantorrillas"
+    ],
+    "equipamiento_ids": [
+      "solo_cuerpo",
+      "silla",
+      "pared",
+      "mesa",
+      "toalla",
+      "mancuernas",
+      "bandas",
+      "barra",
+      "banco",
+      "pinzas"
+    ]
   },
   "ejercicios": [
-    {"id":"flexion_estandar","nombre":"Flexion de brazos","musculos_primarios":["pecho"],"musculos_secundarios":["triceps","hombros","abdomen"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Cuerpo en linea recta, codos a 45 grados del torso."},
-    {"id":"flexion_rodillas","nombre":"Flexion con rodillas apoyadas","musculos_primarios":["pecho"],"musculos_secundarios":["triceps","hombros"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Version facil: baja el pecho hasta casi tocar el mat."},
-    {"id":"flexion_inclinada","nombre":"Flexion inclinada (manos en silla)","musculos_primarios":["pecho"],"musculos_secundarios":["triceps","hombros"],"equipamiento":["silla"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":15,"descanso_seg":45,"duracion_set_seg":40,"tip":"Asegura la silla contra la pared para que no se mueva."},
-    {"id":"flexion_declinada","nombre":"Flexion declinada (pies en silla)","musculos_primarios":["pecho","hombros"],"musculos_secundarios":["triceps","abdomen"],"equipamiento":["silla"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":10,"descanso_seg":60,"duracion_set_seg":40,"tip":"Enfatiza la parte alta del pecho. No dejes caer la cadera."},
-    {"id":"press_suelo_mancuerna","nombre":"Press de pecho en suelo con mancuerna","musculos_primarios":["pecho"],"musculos_secundarios":["triceps","hombros"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":60,"duracion_set_seg":40,"tip":"Con una sola mancuerna: toma con ambas manos o trabaja un brazo y cambia. Codos tocan el suelo suave."},
-    {"id":"aperturas_suelo_mancuerna","nombre":"Aperturas en suelo","musculos_primarios":["pecho"],"musculos_secundarios":["hombros"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Codos ligeramente flexionados, imagina abrazar un arbol."},
-    {"id":"press_banco_barra","nombre":"Press de banca con barra","musculos_primarios":["pecho"],"musculos_secundarios":["triceps","hombros"],"equipamiento":["banco","barra"],"espacio":"mediano","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":4,"reps":8,"descanso_seg":90,"duracion_set_seg":45,"tip":"Omoplatos juntos y pies firmes. Pide ayuda si subes mucho el peso."},
-
-    {"id":"pike_pushup","nombre":"Flexion pike (hombros)","musculos_primarios":["hombros"],"musculos_secundarios":["triceps","trapecios"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":8,"descanso_seg":60,"duracion_set_seg":35,"tip":"Cadera alta en V invertida, la cabeza baja entre los brazos."},
-    {"id":"press_militar_mancuerna","nombre":"Press militar con mancuerna","musculos_primarios":["hombros"],"musculos_secundarios":["triceps","trapecios"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":10,"descanso_seg":60,"duracion_set_seg":40,"tip":"Abdomen apretado, no arquees la espalda. Puedes hacerlo sentado."},
-    {"id":"elevaciones_laterales","nombre":"Elevaciones laterales","musculos_primarios":["hombros"],"musculos_secundarios":["trapecios"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Sube hasta la altura del hombro, codo apenas flexionado. Sin balanceo."},
-    {"id":"elevaciones_frontales","nombre":"Elevaciones frontales","musculos_primarios":["hombros"],"musculos_secundarios":["pecho"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Controla la bajada, 2 segundos."},
-    {"id":"pajaros_inclinado","nombre":"Pajaros (deltoide posterior)","musculos_primarios":["hombros"],"musculos_secundarios":["espalda","trapecios"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Torso inclinado, abre el brazo hacia el lado apretando la escapula."},
-
-    {"id":"flexion_diamante","nombre":"Flexion diamante","musculos_primarios":["triceps"],"musculos_secundarios":["pecho","hombros"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":8,"descanso_seg":60,"duracion_set_seg":35,"tip":"Manos juntas formando un diamante. Si cuesta, hazla con rodillas apoyadas."},
-    {"id":"fondos_silla","nombre":"Fondos de triceps en silla","musculos_primarios":["triceps"],"musculos_secundarios":["hombros","pecho"],"equipamiento":["silla"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":10,"descanso_seg":45,"duracion_set_seg":35,"tip":"Espalda pegada a la silla, no bajes mas de 90 grados en el codo."},
-    {"id":"extension_triceps_sobre_cabeza","nombre":"Extension de triceps sobre la cabeza","musculos_primarios":["triceps"],"musculos_secundarios":[],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Codos apuntando al techo y quietos; solo se mueve el antebrazo."},
-    {"id":"patada_triceps","nombre":"Patada de triceps","musculos_primarios":["triceps"],"musculos_secundarios":["hombros"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":35,"tip":"Codo pegado al costado y alto, extiende completo y aprieta."},
-
-    {"id":"curl_biceps","nombre":"Curl de biceps","musculos_primarios":["biceps"],"musculos_secundarios":["antebrazos"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Codo fijo al costado, sin balancear el torso."},
-    {"id":"curl_martillo","nombre":"Curl martillo","musculos_primarios":["biceps","antebrazos"],"musculos_secundarios":[],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Agarre neutro (palma hacia el cuerpo). Trabaja tambien el antebrazo."},
-    {"id":"curl_concentrado","nombre":"Curl concentrado","musculos_primarios":["biceps"],"musculos_secundarios":[],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":10,"descanso_seg":45,"duracion_set_seg":40,"tip":"Sentado, codo apoyado en la parte interna del muslo. Sube lento, baja mas lento."},
-    {"id":"curl_banda","nombre":"Curl de biceps con banda","musculos_primarios":["biceps"],"musculos_secundarios":["antebrazos"],"equipamiento":["bandas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":15,"descanso_seg":45,"duracion_set_seg":40,"tip":"Pisa la banda con ambos pies. La tension es mayor arriba."},
-
-    {"id":"pinzas_antebrazo","nombre":"Pinzas de mano (antebrazo)","musculos_primarios":["antebrazos"],"musculos_secundarios":[],"equipamiento":["pinzas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":20,"descanso_seg":30,"duracion_set_seg":35,"tip":"Cierra completo y suelta lento. Haz ambas manos."},
-
-    {"id":"remo_un_brazo","nombre":"Remo con mancuerna a un brazo","musculos_primarios":["espalda"],"musculos_secundarios":["biceps","trapecios","hombros"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":10,"descanso_seg":45,"duracion_set_seg":40,"tip":"Apoya mano y rodilla en silla o cama. Lleva el codo hacia la cadera."},
-    {"id":"remo_banda","nombre":"Remo con banda elastica","musculos_primarios":["espalda"],"musculos_secundarios":["biceps","trapecios"],"equipamiento":["bandas"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":15,"descanso_seg":45,"duracion_set_seg":40,"tip":"Sentado con piernas extendidas, junta las escapulas al tirar."},
-    {"id":"pullover_mancuerna","nombre":"Pullover con mancuerna","musculos_primarios":["espalda","pecho"],"musculos_secundarios":["triceps"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Acostado, brazos casi rectos, baja detras de la cabeza hasta sentir estiramiento."},
-    {"id":"remo_barra","nombre":"Remo con barra","musculos_primarios":["espalda"],"musculos_secundarios":["biceps","lumbar","trapecios"],"equipamiento":["barra"],"espacio":"mediano","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":4,"reps":8,"descanso_seg":90,"duracion_set_seg":45,"tip":"Espalda neutra, torso a 45 grados, tira hacia el ombligo."},
-    {"id":"superman","nombre":"Superman","musculos_primarios":["espalda","lumbar"],"musculos_secundarios":["gluteos"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":30,"duracion_set_seg":40,"tip":"Sube brazos y piernas a la vez, pausa 1 segundo arriba."},
-
-    {"id":"encogimientos_mancuerna","nombre":"Encogimientos de hombros","musculos_primarios":["trapecios"],"musculos_secundarios":["antebrazos"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":15,"descanso_seg":30,"duracion_set_seg":35,"tip":"Sube los hombros hacia las orejas, sin rotar. Pausa arriba."},
-    {"id":"y_t_w_suelo","nombre":"Elevaciones Y-T-W boca abajo","musculos_primarios":["trapecios"],"musculos_secundarios":["hombros","espalda"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":8,"descanso_seg":30,"duracion_set_seg":45,"tip":"Boca abajo en el mat, forma Y, T y W con los brazos. Pulgares arriba."},
-
-    {"id":"bird_dog","nombre":"Bird dog","musculos_primarios":["lumbar"],"musculos_secundarios":["abdomen","gluteos","hombros"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":10,"descanso_seg":30,"duracion_set_seg":40,"tip":"Brazo y pierna contraria extendidos, cadera sin girar."},
-    {"id":"buenos_dias","nombre":"Buenos dias (peso corporal)","musculos_primarios":["lumbar","isquiotibiales"],"musculos_secundarios":["gluteos"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":30,"duracion_set_seg":40,"tip":"Bisagra de cadera con espalda recta, manos en la nuca."},
-
-    {"id":"plancha","nombre":"Plancha abdominal","musculos_primarios":["abdomen"],"musculos_secundarios":["hombros","gluteos"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"tiempo","sets":3,"tiempo_seg":30,"descanso_seg":30,"duracion_set_seg":30,"tip":"Cuerpo recto, gluteos apretados, no dejes caer la cadera."},
-    {"id":"crunch","nombre":"Crunch abdominal","musculos_primarios":["abdomen"],"musculos_secundarios":[],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":15,"descanso_seg":30,"duracion_set_seg":40,"tip":"Sube solo los omoplatos, no tires del cuello."},
-    {"id":"elevacion_piernas","nombre":"Elevacion de piernas","musculos_primarios":["abdomen"],"musculos_secundarios":["cuadriceps"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":30,"duracion_set_seg":40,"tip":"Lumbar pegada al suelo, baja las piernas sin tocar."},
-    {"id":"bicicleta_abdominal","nombre":"Bicicleta abdominal","musculos_primarios":["abdomen","oblicuos"],"musculos_secundarios":[],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":20,"descanso_seg":30,"duracion_set_seg":45,"tip":"Codo hacia rodilla contraria, ritmo controlado."},
-    {"id":"mountain_climbers","nombre":"Mountain climbers","musculos_primarios":["abdomen"],"musculos_secundarios":["hombros","cuadriceps"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"tiempo","sets":3,"tiempo_seg":30,"descanso_seg":30,"duracion_set_seg":30,"tip":"Cadera baja, rodillas al pecho rapido. Cuidado con el ruido si hay vecinos abajo."},
-    {"id":"dead_bug","nombre":"Dead bug","musculos_primarios":["abdomen"],"musculos_secundarios":["lumbar"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":10,"descanso_seg":30,"duracion_set_seg":40,"tip":"Baja brazo y pierna opuestos manteniendo la lumbar pegada."},
-
-    {"id":"plancha_lateral","nombre":"Plancha lateral","musculos_primarios":["oblicuos"],"musculos_secundarios":["abdomen","hombros","gluteos"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"tiempo","sets":3,"tiempo_seg":25,"descanso_seg":30,"duracion_set_seg":25,"tip":"Haz ambos lados. Cadera arriba, cuerpo en una linea."},
-    {"id":"russian_twist","nombre":"Giro ruso con mancuerna","musculos_primarios":["oblicuos"],"musculos_secundarios":["abdomen"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":20,"descanso_seg":30,"duracion_set_seg":45,"tip":"Torso inclinado atras, gira desde el tronco, no solo los brazos."},
-
-    {"id":"sentadilla","nombre":"Sentadilla","musculos_primarios":["cuadriceps","gluteos"],"musculos_secundarios":["isquiotibiales","lumbar"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":15,"descanso_seg":45,"duracion_set_seg":45,"tip":"Rodillas siguen la linea de los pies, pecho arriba."},
-    {"id":"sentadilla_goblet","nombre":"Sentadilla goblet con mancuerna","musculos_primarios":["cuadriceps","gluteos"],"musculos_secundarios":["abdomen","isquiotibiales"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":60,"duracion_set_seg":45,"tip":"Mancuerna pegada al pecho con ambas manos."},
-    {"id":"zancada_alterna","nombre":"Zancada alterna","musculos_primarios":["cuadriceps","gluteos"],"musculos_secundarios":["isquiotibiales","pantorrillas"],"equipamiento":["solo_cuerpo"],"espacio":"mediano","nivel":"principiante","compuesto":true,"tipo":"reps","sets":3,"reps":10,"descanso_seg":45,"duracion_set_seg":50,"tip":"Rodilla trasera casi toca el suelo. Reps por pierna."},
-    {"id":"sentadilla_bulgara","nombre":"Sentadilla bulgara (pie en silla)","musculos_primarios":["cuadriceps","gluteos"],"musculos_secundarios":["isquiotibiales"],"equipamiento":["silla"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":8,"descanso_seg":60,"duracion_set_seg":50,"tip":"Pie trasero sobre la silla, torso recto. Reps por pierna."},
-    {"id":"sentadilla_pared","nombre":"Sentadilla isometrica en pared","musculos_primarios":["cuadriceps"],"musculos_secundarios":["gluteos","pantorrillas"],"equipamiento":["pared"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"tiempo","sets":3,"tiempo_seg":40,"descanso_seg":30,"duracion_set_seg":40,"tip":"Muslos paralelos al suelo, espalda pegada, respira."},
-
-    {"id":"puente_gluteos","nombre":"Puente de gluteos","musculos_primarios":["gluteos"],"musculos_secundarios":["isquiotibiales","lumbar"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":15,"descanso_seg":30,"duracion_set_seg":40,"tip":"Empuja con los talones y aprieta arriba 1 segundo."},
-    {"id":"puente_una_pierna","nombre":"Puente de gluteos a una pierna","musculos_primarios":["gluteos"],"musculos_secundarios":["isquiotibiales","abdomen"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":10,"descanso_seg":45,"duracion_set_seg":40,"tip":"Cadera nivelada, sin girar. Reps por pierna."},
-    {"id":"patada_gluteo","nombre":"Patada de gluteo en cuadrupedia","musculos_primarios":["gluteos"],"musculos_secundarios":["lumbar","isquiotibiales"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":3,"reps":15,"descanso_seg":30,"duracion_set_seg":40,"tip":"Talon al techo, sin arquear la espalda. Reps por pierna."},
-    {"id":"hip_thrust_silla","nombre":"Hip thrust con mancuerna (espalda en silla)","musculos_primarios":["gluteos"],"musculos_secundarios":["isquiotibiales","cuadriceps"],"equipamiento":["silla","mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":45,"duracion_set_seg":40,"tip":"Mancuerna sobre la cadera, mentón al pecho, aprieta fuerte arriba."},
-
-    {"id":"peso_muerto_rumano","nombre":"Peso muerto rumano con mancuerna","musculos_primarios":["isquiotibiales","gluteos"],"musculos_secundarios":["lumbar","antebrazos"],"equipamiento":["mancuernas"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":12,"descanso_seg":60,"duracion_set_seg":45,"tip":"Cadera hacia atras, rodillas casi rectas, mancuerna pegada a las piernas."},
-    {"id":"peso_muerto_una_pierna","nombre":"Peso muerto a una pierna (peso corporal)","musculos_primarios":["isquiotibiales","gluteos"],"musculos_secundarios":["lumbar","abdomen"],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"intermedio","compuesto":true,"tipo":"reps","sets":3,"reps":8,"descanso_seg":45,"duracion_set_seg":45,"tip":"Cuerpo en T, apoya una mano en la pared si pierdes equilibrio. Reps por pierna."},
-
-    {"id":"elevacion_talones","nombre":"Elevacion de talones","musculos_primarios":["pantorrillas"],"musculos_secundarios":[],"equipamiento":["solo_cuerpo"],"espacio":"minimo","nivel":"principiante","compuesto":false,"tipo":"reps","sets":4,"reps":15,"descanso_seg":30,"duracion_set_seg":40,"tip":"Lento al bajar. Usa un escalon para mayor rango."},
-    {"id":"elevacion_talones_una_pierna","nombre":"Elevacion de talones a una pierna","musculos_primarios":["pantorrillas"],"musculos_secundarios":[],"equipamiento":["pared"],"espacio":"minimo","nivel":"intermedio","compuesto":false,"tipo":"reps","sets":3,"reps":12,"descanso_seg":30,"duracion_set_seg":40,"tip":"Apoya la mano en la pared para equilibrio. Reps por pierna."}
+    {
+      "id": "flexion_estandar",
+      "nombre": "Flexion de brazos",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Cuerpo en linea recta, codos a 45 grados del torso."
+    },
+    {
+      "id": "flexion_rodillas",
+      "nombre": "Flexion con rodillas apoyadas",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Version facil: baja el pecho hasta casi tocar el mat."
+    },
+    {
+      "id": "flexion_inclinada",
+      "nombre": "Flexion inclinada (manos en silla)",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros"
+      ],
+      "equipamiento": [
+        "silla"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Asegura la silla contra la pared para que no se mueva."
+    },
+    {
+      "id": "flexion_declinada",
+      "nombre": "Flexion declinada (pies en silla)",
+      "musculos_primarios": [
+        "pecho",
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "silla"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 60,
+      "duracion_set_seg": 40,
+      "tip": "Enfatiza la parte alta del pecho. No dejes caer la cadera."
+    },
+    {
+      "id": "press_suelo_mancuerna",
+      "nombre": "Press de pecho en suelo con mancuerna",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 60,
+      "duracion_set_seg": 40,
+      "tip": "Con una sola mancuerna: toma con ambas manos o trabaja un brazo y cambia. Codos tocan el suelo suave."
+    },
+    {
+      "id": "aperturas_suelo_mancuerna",
+      "nombre": "Aperturas en suelo",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "hombros"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Codos ligeramente flexionados, imagina abrazar un arbol."
+    },
+    {
+      "id": "press_banco_barra",
+      "nombre": "Press de banca con barra",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros"
+      ],
+      "equipamiento": [
+        "banco",
+        "barra"
+      ],
+      "espacio": "mediano",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 4,
+      "reps": 8,
+      "descanso_seg": 90,
+      "duracion_set_seg": 45,
+      "tip": "Omoplatos juntos y pies firmes. Pide ayuda si subes mucho el peso."
+    },
+    {
+      "id": "pike_pushup",
+      "nombre": "Flexion pike (hombros)",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 35,
+      "tip": "Cadera alta en V invertida, la cabeza baja entre los brazos."
+    },
+    {
+      "id": "press_militar_mancuerna",
+      "nombre": "Press militar con mancuerna",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 60,
+      "duracion_set_seg": 40,
+      "tip": "Abdomen apretado, no arquees la espalda. Puedes hacerlo sentado."
+    },
+    {
+      "id": "elevaciones_laterales",
+      "nombre": "Elevaciones laterales",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "trapecios"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Sube hasta la altura del hombro, codo apenas flexionado. Sin balanceo."
+    },
+    {
+      "id": "elevaciones_frontales",
+      "nombre": "Elevaciones frontales",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "pecho"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Controla la bajada, 2 segundos."
+    },
+    {
+      "id": "pajaros_inclinado",
+      "nombre": "Pajaros (deltoide posterior)",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "espalda",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Torso inclinado, abre el brazo hacia el lado apretando la escapula."
+    },
+    {
+      "id": "flexion_diamante",
+      "nombre": "Flexion diamante",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "pecho",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 35,
+      "tip": "Manos juntas formando un diamante. Si cuesta, hazla con rodillas apoyadas."
+    },
+    {
+      "id": "fondos_silla",
+      "nombre": "Fondos de triceps en silla",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "hombros",
+        "pecho"
+      ],
+      "equipamiento": [
+        "silla"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 35,
+      "tip": "Espalda pegada a la silla, no bajes mas de 90 grados en el codo."
+    },
+    {
+      "id": "extension_triceps_sobre_cabeza",
+      "nombre": "Extension de triceps sobre la cabeza",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Codos apuntando al techo y quietos; solo se mueve el antebrazo."
+    },
+    {
+      "id": "patada_triceps",
+      "nombre": "Patada de triceps",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "hombros"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 35,
+      "tip": "Codo pegado al costado y alto, extiende completo y aprieta."
+    },
+    {
+      "id": "curl_biceps",
+      "nombre": "Curl de biceps",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Codo fijo al costado, sin balancear el torso."
+    },
+    {
+      "id": "curl_martillo",
+      "nombre": "Curl martillo",
+      "musculos_primarios": [
+        "biceps",
+        "antebrazos"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Agarre neutro (palma hacia el cuerpo). Trabaja tambien el antebrazo."
+    },
+    {
+      "id": "curl_concentrado",
+      "nombre": "Curl concentrado",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Sentado, codo apoyado en la parte interna del muslo. Sube lento, baja mas lento."
+    },
+    {
+      "id": "curl_banda",
+      "nombre": "Curl de biceps con banda",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "bandas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Pisa la banda con ambos pies. La tension es mayor arriba."
+    },
+    {
+      "id": "pinzas_antebrazo",
+      "nombre": "Pinzas de mano (antebrazo)",
+      "musculos_primarios": [
+        "antebrazos"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "pinzas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "Cierra completo y suelta lento. Haz ambas manos."
+    },
+    {
+      "id": "remo_un_brazo",
+      "nombre": "Remo con mancuerna a un brazo",
+      "musculos_primarios": [
+        "espalda"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapecios",
+        "hombros"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Apoya mano y rodilla en silla o cama. Lleva el codo hacia la cadera."
+    },
+    {
+      "id": "remo_banda",
+      "nombre": "Remo con banda elastica",
+      "musculos_primarios": [
+        "espalda"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "bandas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Sentado con piernas extendidas, junta las escapulas al tirar."
+    },
+    {
+      "id": "pullover_mancuerna",
+      "nombre": "Pullover con mancuerna",
+      "musculos_primarios": [
+        "espalda",
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Acostado, brazos casi rectos, baja detras de la cabeza hasta sentir estiramiento."
+    },
+    {
+      "id": "remo_barra",
+      "nombre": "Remo con barra",
+      "musculos_primarios": [
+        "espalda"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "lumbar",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "barra"
+      ],
+      "espacio": "mediano",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 4,
+      "reps": 8,
+      "descanso_seg": 90,
+      "duracion_set_seg": 45,
+      "tip": "Espalda neutra, torso a 45 grados, tira hacia el ombligo."
+    },
+    {
+      "id": "superman",
+      "nombre": "Superman",
+      "musculos_primarios": [
+        "espalda",
+        "lumbar"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Sube brazos y piernas a la vez, pausa 1 segundo arriba."
+    },
+    {
+      "id": "encogimientos_mancuerna",
+      "nombre": "Encogimientos de hombros",
+      "musculos_primarios": [
+        "trapecios"
+      ],
+      "musculos_secundarios": [
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "Sube los hombros hacia las orejas, sin rotar. Pausa arriba."
+    },
+    {
+      "id": "y_t_w_suelo",
+      "nombre": "Elevaciones Y-T-W boca abajo",
+      "musculos_primarios": [
+        "trapecios"
+      ],
+      "musculos_secundarios": [
+        "hombros",
+        "espalda"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Boca abajo en el mat, forma Y, T y W con los brazos. Pulgares arriba."
+    },
+    {
+      "id": "bird_dog",
+      "nombre": "Bird dog",
+      "musculos_primarios": [
+        "lumbar"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "gluteos",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Brazo y pierna contraria extendidos, cadera sin girar."
+    },
+    {
+      "id": "buenos_dias",
+      "nombre": "Buenos dias (peso corporal)",
+      "musculos_primarios": [
+        "lumbar",
+        "isquiotibiales"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Bisagra de cadera con espalda recta, manos en la nuca."
+    },
+    {
+      "id": "plancha",
+      "nombre": "Plancha abdominal",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "hombros",
+        "gluteos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 30,
+      "descanso_seg": 30,
+      "duracion_set_seg": 30,
+      "tip": "Cuerpo recto, gluteos apretados, no dejes caer la cadera."
+    },
+    {
+      "id": "crunch",
+      "nombre": "Crunch abdominal",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Sube solo los omoplatos, no tires del cuello."
+    },
+    {
+      "id": "elevacion_piernas",
+      "nombre": "Elevacion de piernas",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "cuadriceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Lumbar pegada al suelo, baja las piernas sin tocar."
+    },
+    {
+      "id": "bicicleta_abdominal",
+      "nombre": "Bicicleta abdominal",
+      "musculos_primarios": [
+        "abdomen",
+        "oblicuos"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Codo hacia rodilla contraria, ritmo controlado."
+    },
+    {
+      "id": "mountain_climbers",
+      "nombre": "Mountain climbers",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "hombros",
+        "cuadriceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 30,
+      "descanso_seg": 30,
+      "duracion_set_seg": 30,
+      "tip": "Cadera baja, rodillas al pecho rapido. Cuidado con el ruido si hay vecinos abajo."
+    },
+    {
+      "id": "dead_bug",
+      "nombre": "Dead bug",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "lumbar"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Baja brazo y pierna opuestos manteniendo la lumbar pegada."
+    },
+    {
+      "id": "plancha_lateral",
+      "nombre": "Plancha lateral",
+      "musculos_primarios": [
+        "oblicuos"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "hombros",
+        "gluteos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 25,
+      "descanso_seg": 30,
+      "duracion_set_seg": 25,
+      "tip": "Haz ambos lados. Cadera arriba, cuerpo en una linea."
+    },
+    {
+      "id": "russian_twist",
+      "nombre": "Giro ruso con mancuerna",
+      "musculos_primarios": [
+        "oblicuos"
+      ],
+      "musculos_secundarios": [
+        "abdomen"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Torso inclinado atras, gira desde el tronco, no solo los brazos."
+    },
+    {
+      "id": "sentadilla",
+      "nombre": "Sentadilla",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales",
+        "lumbar"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 45,
+      "duracion_set_seg": 45,
+      "tip": "Rodillas siguen la linea de los pies, pecho arriba."
+    },
+    {
+      "id": "sentadilla_goblet",
+      "nombre": "Sentadilla goblet con mancuerna",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "isquiotibiales"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 60,
+      "duracion_set_seg": 45,
+      "tip": "Mancuerna pegada al pecho con ambas manos."
+    },
+    {
+      "id": "zancada_alterna",
+      "nombre": "Zancada alterna",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales",
+        "pantorrillas"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "mediano",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 50,
+      "tip": "Rodilla trasera casi toca el suelo. Reps por pierna."
+    },
+    {
+      "id": "sentadilla_bulgara",
+      "nombre": "Sentadilla bulgara (pie en silla)",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales"
+      ],
+      "equipamiento": [
+        "silla"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 50,
+      "tip": "Pie trasero sobre la silla, torso recto. Reps por pierna."
+    },
+    {
+      "id": "sentadilla_pared",
+      "nombre": "Sentadilla isometrica en pared",
+      "musculos_primarios": [
+        "cuadriceps"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "pantorrillas"
+      ],
+      "equipamiento": [
+        "pared"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 40,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Muslos paralelos al suelo, espalda pegada, respira."
+    },
+    {
+      "id": "puente_gluteos",
+      "nombre": "Puente de gluteos",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales",
+        "lumbar"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Empuja con los talones y aprieta arriba 1 segundo."
+    },
+    {
+      "id": "puente_una_pierna",
+      "nombre": "Puente de gluteos a una pierna",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Cadera nivelada, sin girar. Reps por pierna."
+    },
+    {
+      "id": "patada_gluteo",
+      "nombre": "Patada de gluteo en cuadrupedia",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "lumbar",
+        "isquiotibiales"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Talon al techo, sin arquear la espalda. Reps por pierna."
+    },
+    {
+      "id": "hip_thrust_silla",
+      "nombre": "Hip thrust con mancuerna (espalda en silla)",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales",
+        "cuadriceps"
+      ],
+      "equipamiento": [
+        "silla",
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Mancuerna sobre la cadera, mentón al pecho, aprieta fuerte arriba."
+    },
+    {
+      "id": "peso_muerto_rumano",
+      "nombre": "Peso muerto rumano con mancuerna",
+      "musculos_primarios": [
+        "isquiotibiales",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "lumbar",
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "mancuernas"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 60,
+      "duracion_set_seg": 45,
+      "tip": "Cadera hacia atras, rodillas casi rectas, mancuerna pegada a las piernas."
+    },
+    {
+      "id": "peso_muerto_una_pierna",
+      "nombre": "Peso muerto a una pierna (peso corporal)",
+      "musculos_primarios": [
+        "isquiotibiales",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "lumbar",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 45,
+      "duracion_set_seg": 45,
+      "tip": "Cuerpo en T, apoya una mano en la pared si pierdes equilibrio. Reps por pierna."
+    },
+    {
+      "id": "elevacion_talones",
+      "nombre": "Elevacion de talones",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 4,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Lento al bajar. Usa un escalon para mayor rango."
+    },
+    {
+      "id": "elevacion_talones_una_pierna",
+      "nombre": "Elevacion de talones a una pierna",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Si pierdes equilibrio apoya un dedo en una pared o mueble. Reps por pierna."
+    },
+    {
+      "id": "curl_autoresistido",
+      "nombre": "Curl de biceps autorresistido",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 45,
+      "tip": "Una mano sube en curl mientras la otra presiona hacia abajo en la muneca. Lento, 3 seg al subir. Cambia de brazo."
+    },
+    {
+      "id": "biceps_isometrico_manos",
+      "nombre": "Biceps isometrico con manos entrelazadas",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 20,
+      "tip": "Codos a 90 grados, una palma sube y la otra baja empujando una contra otra. Cambia de lado en cada set."
+    },
+    {
+      "id": "curl_toalla_pie",
+      "nombre": "Curl de biceps con toalla (resistencia de pierna)",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebrazos",
+        "espalda"
+      ],
+      "equipamiento": [
+        "toalla"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Pisa el centro de la toalla y tira de los extremos como en un curl, empujando con la pierna para dar resistencia."
+    },
+    {
+      "id": "flexion_muneca_suelo",
+      "nombre": "Flexiones de muneca en el mat",
+      "musculos_primarios": [
+        "antebrazos"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "De rodillas, palmas en el suelo con dedos hacia las rodillas, balancea el peso hacia atras suave. Tambien con dorso de la mano."
+    },
+    {
+      "id": "curl_muneca_autoresistido",
+      "nombre": "Curl de muneca autorresistido",
+      "musculos_primarios": [
+        "antebrazos"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "Una mano dobla la muneca mientras la otra empuja en contra. Haz palma arriba y palma abajo."
+    },
+    {
+      "id": "retorcer_toalla",
+      "nombre": "Retorcer toalla (agarre)",
+      "musculos_primarios": [
+        "antebrazos"
+      ],
+      "musculos_secundarios": [
+        "biceps"
+      ],
+      "equipamiento": [
+        "toalla"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "Retuerce la toalla como escurriendola, a cada lado. Muy buen trabajo de antebrazo y agarre."
+    },
+    {
+      "id": "shoulder_taps",
+      "nombre": "Plancha con toque de hombro",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "pecho"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 16,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Plancha alta, toca el hombro contrario sin girar la cadera. Pies separados para mas estabilidad."
+    },
+    {
+      "id": "bear_crawl",
+      "nombre": "Caminata de oso",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "cuadriceps",
+        "triceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "mediano",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 30,
+      "descanso_seg": 45,
+      "duracion_set_seg": 30,
+      "tip": "Rodillas a un dedo del suelo, avanza y retrocede con pasos cortos. Cuida el ruido."
+    },
+    {
+      "id": "pike_elevado",
+      "nombre": "Flexion pike con pies en silla",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "trapecios"
+      ],
+      "equipamiento": [
+        "silla"
+      ],
+      "espacio": "minimo",
+      "nivel": "avanzado",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 40,
+      "tip": "Pies sobre la silla, cadera alta. Es una progresion fuerte de hombros sin pesas."
+    },
+    {
+      "id": "elevacion_lateral_pared",
+      "nombre": "Elevacion lateral isometrica contra pared",
+      "musculos_primarios": [
+        "hombros"
+      ],
+      "musculos_secundarios": [
+        "trapecios"
+      ],
+      "equipamiento": [
+        "pared"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 20,
+      "tip": "De lado a la pared, empuja el dorso del brazo contra ella como si subieras el brazo. Haz ambos lados."
+    },
+    {
+      "id": "jalon_suelo",
+      "nombre": "Jalon en suelo boca abajo",
+      "musculos_primarios": [
+        "espalda"
+      ],
+      "musculos_secundarios": [
+        "trapecios",
+        "lumbar",
+        "biceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Brazos en Y, tira los codos hacia las costillas apretando omoplatos, como una dominada en el aire."
+    },
+    {
+      "id": "nadador",
+      "nombre": "Nadador (swimmer)",
+      "musculos_primarios": [
+        "espalda",
+        "lumbar"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Boca abajo, alterna brazo y pierna contraria elevados. Movimiento corto y controlado."
+    },
+    {
+      "id": "remo_invertido_mesa",
+      "nombre": "Remo invertido bajo una mesa firme",
+      "musculos_primarios": [
+        "espalda"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapecios",
+        "antebrazos"
+      ],
+      "equipamiento": [
+        "mesa"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 40,
+      "tip": "Acostado bajo la mesa, agarra el borde y sube el pecho. Verifica que la mesa sea muy estable."
+    },
+    {
+      "id": "flexion_cerrada",
+      "nombre": "Flexion con codos pegados",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "pecho",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 35,
+      "tip": "Manos bajo los hombros y codos rozando las costillas. Menos pecho, mas triceps."
+    },
+    {
+      "id": "extension_triceps_plancha",
+      "nombre": "Extension de triceps en plancha",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "hombros",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 35,
+      "tip": "Desde plancha en antebrazos, empuja y estira los brazos hasta plancha alta y vuelve. Rodillas apoyadas si cuesta."
+    },
+    {
+      "id": "extension_triceps_pared",
+      "nombre": "Extension de triceps contra la pared",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "hombros"
+      ],
+      "equipamiento": [
+        "pared"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 45,
+      "duracion_set_seg": 35,
+      "tip": "Antebrazos en la pared, camina los pies atras e inclinate, luego extiende los codos. Mas lejos, mas dificil."
+    },
+    {
+      "id": "elevacion_talones_pausa",
+      "nombre": "Elevacion de talones con pausa de 3 seg",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 50,
+      "tip": "Sube, pausa 3 segundos arriba y baja lento. La pausa sustituye al peso."
+    },
+    {
+      "id": "caminata_puntas",
+      "nombre": "Caminata en puntas de pie",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "mediano",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 30,
+      "descanso_seg": 30,
+      "duracion_set_seg": 30,
+      "tip": "Camina en puntas lo mas alto posible, pasos cortos."
+    },
+    {
+      "id": "pogo_saltos",
+      "nombre": "Saltitos de pantorrilla (pogo)",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [
+        "cuadriceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "mediano",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "tiempo",
+      "sets": 3,
+      "tiempo_seg": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 20,
+      "tip": "Saltos cortos solo con tobillos, rodillas casi rectas. Hace ruido, evitalo si hay vecinos abajo."
+    },
+    {
+      "id": "elevacion_talones_sumo",
+      "nombre": "Elevacion de talones en sentadilla sumo",
+      "musculos_primarios": [
+        "pantorrillas"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "cuadriceps"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Piernas abiertas y puntas hacia afuera, sube en puntas sin estirar las rodillas."
+    },
+    {
+      "id": "flexion_escapular",
+      "nombre": "Flexion escapular (retraccion en plancha)",
+      "musculos_primarios": [
+        "trapecios"
+      ],
+      "musculos_secundarios": [
+        "espalda",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 12,
+      "descanso_seg": 30,
+      "duracion_set_seg": 35,
+      "tip": "Plancha alta con brazos rectos, junta y separa las omoplatos sin doblar los codos."
+    },
+    {
+      "id": "puente_isquios",
+      "nombre": "Puente de isquios con talones adelantados",
+      "musculos_primarios": [
+        "isquiotibiales"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "lumbar"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 15,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Talones lejos de los gluteos, empuja con los talones y aprieta la parte trasera del muslo."
+    },
+    {
+      "id": "toques_talon",
+      "nombre": "Toques de talon laterales",
+      "musculos_primarios": [
+        "oblicuos"
+      ],
+      "musculos_secundarios": [
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 40,
+      "tip": "Acostado con rodillas flexionadas, flexiona el costado para tocar cada talon."
+    },
+    {
+      "id": "giro_ruso_sin_peso",
+      "nombre": "Giro ruso sin peso",
+      "musculos_primarios": [
+        "oblicuos"
+      ],
+      "musculos_secundarios": [
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "principiante",
+      "compuesto": false,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 20,
+      "descanso_seg": 30,
+      "duracion_set_seg": 45,
+      "tip": "Torso inclinado atras y pies elevados o apoyados, gira desde el tronco."
+    },
+    {
+      "id": "flexion_pausa",
+      "nombre": "Flexion con pausa abajo",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 8,
+      "descanso_seg": 60,
+      "duracion_set_seg": 50,
+      "tip": "Baja lento, pausa 2 segundos con el pecho cerca del suelo y sube explosivo."
+    },
+    {
+      "id": "flexion_arquero",
+      "nombre": "Flexion arquero",
+      "musculos_primarios": [
+        "pecho"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "hombros",
+        "abdomen"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "avanzado",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 6,
+      "descanso_seg": 60,
+      "duracion_set_seg": 45,
+      "tip": "Manos muy abiertas, baja hacia un lado con el otro brazo estirado. Reps por lado."
+    },
+    {
+      "id": "sentadilla_pausa",
+      "nombre": "Sentadilla con pausa abajo",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "isquiotibiales"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "minimo",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 50,
+      "tip": "Pausa 3 segundos abajo y sube sin rebote. Mas tension sin necesitar peso."
+    },
+    {
+      "id": "sentadilla_salto",
+      "nombre": "Sentadilla con salto",
+      "musculos_primarios": [
+        "cuadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "pantorrillas"
+      ],
+      "equipamiento": [
+        "solo_cuerpo"
+      ],
+      "espacio": "mediano",
+      "nivel": "intermedio",
+      "compuesto": true,
+      "tipo": "reps",
+      "sets": 3,
+      "reps": 10,
+      "descanso_seg": 45,
+      "duracion_set_seg": 40,
+      "tip": "Aterriza suave. Hace ruido, evitala si hay vecinos abajo."
+    }
   ]
 }

@@ -46,6 +46,8 @@ enum class Equipment {
     BARBELL,        // barra
     BENCH,          // banco
     GRIPPERS,       // pinzas de mano
+    TABLE,          // mesa firme
+    TOWEL,          // toalla
 }
 
 enum class WorkoutGoal { STRENGTH, HYPERTROPHY, ENDURANCE, MOBILITY }

@@ -107,6 +107,7 @@ class ExerciseRepository @Inject constructor(
             "pared" to Equipment.WALL, "mancuernas" to Equipment.DUMBBELLS,
             "bandas" to Equipment.RESISTANCE_BAND, "barra" to Equipment.BARBELL,
             "banco" to Equipment.BENCH, "pinzas" to Equipment.GRIPPERS,
+            "mesa" to Equipment.TABLE, "toalla" to Equipment.TOWEL,
         )
         val spaces = mapOf("minimo" to Space.SMALL, "mediano" to Space.MEDIUM, "amplio" to Space.LARGE)
         val levels = mapOf(
