@@ -146,7 +146,7 @@ fun StatsRow(totalWorkouts: Int, streak: Int, totalMinutes: Int) {
             modifier = Modifier.weight(1f),
             value = "$streak🔥",
             label = "Racha días",
-            icon = Icons.Default.LocalFire,
+            icon = Icons.Default.LocalFireDepartment,
         )
         StatCard(
             modifier = Modifier.weight(1f),
