@@ -18,6 +18,7 @@ data class WorkoutUiState(
     val activeWorkout: ActiveWorkout? = null,
     val isLoading: Boolean = true,
     val isFinished: Boolean = false,
+    val savedSession: Boolean = true,
     val restTimerSeconds: Int = 0,
     val isResting: Boolean = false,
     val errorMessage: String? = null,
@@ -63,7 +64,7 @@ class WorkoutViewModel @Inject constructor(
                         restSeconds = re.restSeconds,
                         sets = (1..re.sets).map { setNum ->
                             ActiveSet(setNumber = setNum, repsCompleted = re.reps)
-                        }.toMutableList(),
+                        },
                     )
                 }
             }
@@ -82,14 +83,15 @@ class WorkoutViewModel @Inject constructor(
     fun completeSet(exerciseIndex: Int, setIndex: Int, repsCompleted: Int, weightKg: Float = 0f) {
         val workout = _uiState.value.activeWorkout ?: return
         val exercise = workout.exercises.getOrNull(exerciseIndex) ?: return
-        exercise.sets.getOrNull(setIndex)?.let { set ->
-            set.repsCompleted = repsCompleted
-            set.weightKg = weightKg
-            set.completed = true
+        if (setIndex !in exercise.sets.indices) return
+        val newSets = exercise.sets.toMutableList().also {
+            it[setIndex] = it[setIndex].copy(repsCompleted = repsCompleted, weightKg = weightKg, completed = true)
         }
-        // Start rest timer
+        val newExercises = workout.exercises.toMutableList().also {
+            it[exerciseIndex] = exercise.copy(sets = newSets)
+        }
         startRestTimer(exercise.restSeconds)
-        _uiState.update { it.copy(activeWorkout = workout.copy()) }
+        _uiState.update { it.copy(activeWorkout = workout.copy(exercises = newExercises)) }
     }
 
     private fun startRestTimer(seconds: Int) {
@@ -133,8 +135,8 @@ class WorkoutViewModel @Inject constructor(
             val endTime = System.currentTimeMillis()
             val durationMin = ((endTime - startTimeMs) / 60000).toInt().coerceAtLeast(1)
 
-            val completedExercises = workout.exercises.map { ae ->
-                val completedSets = ae.sets.map { s ->
+            val completedExercises = workout.exercises.mapNotNull { ae ->
+                val completedSets = ae.sets.filter { it.completed }.map { s ->
                     CompletedSet(
                         setNumber = s.setNumber,
                         repsCompleted = s.repsCompleted,
@@ -142,6 +144,7 @@ class WorkoutViewModel @Inject constructor(
                         type = s.type,
                     )
                 }
+                if (completedSets.isEmpty()) return@mapNotNull null
                 val volume = completedSets.sumOf { (it.repsCompleted * it.weightKg).toDouble() }.toFloat()
                 CompletedExercise(
                     exerciseId = ae.exercise.id,
@@ -151,6 +154,10 @@ class WorkoutViewModel @Inject constructor(
                 )
             }
 
+            if (completedExercises.isEmpty()) {
+                _uiState.update { it.copy(isFinished = true, savedSession = false) }
+                return@launch
+            }
             val session = WorkoutSession(
                 id = UUID.randomUUID().toString(),
                 routineId = routine.id,
@@ -163,7 +170,7 @@ class WorkoutViewModel @Inject constructor(
                 totalSets = completedExercises.sumOf { it.sets.size },
             )
             sessionRepo.saveSession(session)
-            _uiState.update { it.copy(isFinished = true) }
+            _uiState.update { it.copy(isFinished = true, savedSession = true) }
         }
     }
 }

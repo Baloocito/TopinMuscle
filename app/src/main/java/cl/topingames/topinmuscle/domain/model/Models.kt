@@ -114,9 +114,9 @@ data class Routine(
 data class ActiveSet(
     val setNumber: Int,
     val type: SetType = SetType.NORMAL,
-    var repsCompleted: Int = 0,
-    var weightKg: Float = 0f,
-    var completed: Boolean = false,
+    val repsCompleted: Int = 0,
+    val weightKg: Float = 0f,
+    val completed: Boolean = false,
 )
 
 data class ActiveExercise(
@@ -124,17 +124,17 @@ data class ActiveExercise(
     val targetSets: Int,
     val targetReps: Int,
     val restSeconds: Int,
-    val sets: MutableList<ActiveSet> = mutableListOf(),
-    var currentSetIndex: Int = 0,
+    val sets: List<ActiveSet> = emptyList(),
+    val currentSetIndex: Int = 0,
 )
 
 data class ActiveWorkout(
     val routine: Routine,
     val exercises: List<ActiveExercise>,
     val startTimeMs: Long = System.currentTimeMillis(),
-    var currentExerciseIndex: Int = 0,
-    var isResting: Boolean = false,
-    var restRemainingSeconds: Int = 0,
+    val currentExerciseIndex: Int = 0,
+    val isResting: Boolean = false,
+    val restRemainingSeconds: Int = 0,
 )
 
 // ─── History ─────────────────────────────────────────────────────────────────

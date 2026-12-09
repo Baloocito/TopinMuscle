@@ -52,7 +52,9 @@ fun WorkoutScreen(
         state.isFinished -> {
             WorkoutFinishedScreen(
                 routine = state.routine,
-                onBack = { navController.navigate(Screen.History.route) { popUpTo(Screen.Home.route) } },
+                saved = state.savedSession,
+                onHistory = { navController.navigate(Screen.History.route) { popUpTo(Screen.Home.route) } },
+                onHome = { navController.popBackStack(Screen.Home.route, false) },
             )
         }
         state.errorMessage != null -> {
@@ -120,11 +122,13 @@ fun WorkoutScreen(
 
                     // Current exercise
                     if (currentExercise != null) {
-                        ExerciseCard(
-                            exercise = currentExercise,
-                            exerciseIndex = workout.currentExerciseIndex,
-                            onCompleteSet = viewModel::completeSet,
-                        )
+                        key(currentExercise.exercise.id) {
+                            ExerciseCard(
+                                exercise = currentExercise,
+                                exerciseIndex = workout.currentExerciseIndex,
+                                onCompleteSet = viewModel::completeSet,
+                            )
+                        }
 
                         Spacer(Modifier.weight(1f))
 
@@ -136,9 +140,7 @@ fun WorkoutScreen(
                                 onClick = viewModel::finishWorkout,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Icon(Icons.Default.Flag, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Terminar")
+                                Text("Terminar", maxLines = 1)
                             }
                             Button(
                                 onClick = viewModel::nextExercise,
@@ -310,7 +312,9 @@ fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete
 @Composable
 fun WorkoutFinishedScreen(
     routine: cl.topingames.topinmuscle.domain.model.Routine?,
-    onBack: () -> Unit,
+    saved: Boolean,
+    onHistory: () -> Unit,
+    onHome: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
@@ -318,22 +322,25 @@ fun WorkoutFinishedScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(32.dp),
         ) {
-            Text("🎉", style = MaterialTheme.typography.displayLarge)
+            Text(if (saved) "🎉" else "🤔", style = MaterialTheme.typography.displayLarge)
             Text(
-                "¡Entreno completado!",
+                if (saved) "¡Entreno completado!" else "Sin series completadas",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Black,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
             Text(
-                routine?.name ?: "Rutina",
+                if (saved) routine?.name ?: "Rutina"
+                else "No se guardó nada en el historial. Marca cada serie con el check al terminarla.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
             Spacer(Modifier.height(16.dp))
-            Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Ver historial")
+            Button(onClick = onHome, modifier = Modifier.fillMaxWidth()) { Text("Generar otro entreno") }
+            if (saved) {
+                OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) { Text("Ver historial") }
             }
         }
     }
 }
-

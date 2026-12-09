@@ -5,6 +5,7 @@ import cl.topingames.topinmuscle.data.db.entities.toEntity
 import cl.topingames.topinmuscle.domain.model.WorkoutSession
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.time.LocalDate
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -26,19 +27,17 @@ class WorkoutSessionRepository @Inject constructor(
     fun getTotalVolume(): Flow<Float?> = sessionDao.getTotalVolume()
     fun getTotalMinutes(): Flow<Int?> = sessionDao.getTotalMinutes()
 
-    /**
-     * Calcula streak actual: días consecutivos con al menos 1 entrenamiento.
-     */
+    /** Racha actual: días seguidos con entreno. Sigue viva si el último fue hoy o ayer. */
     suspend fun getCurrentStreak(): Int {
-        val msPerDay = TimeUnit.DAYS.toMillis(1)
+        val days = sessionDao.getActiveDays()
+            .mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }
+            .toSet()
+        var day = LocalDate.now()
+        if (day !in days) day = day.minusDays(1)
         var streak = 0
-        var checkDay = System.currentTimeMillis()
-        while (true) {
-            val dayStart = checkDay - (checkDay % msPerDay)
-            val count = sessionDao.countActiveDays(dayStart)
-            if (count == 0) break
+        while (day in days) {
             streak++
-            checkDay -= msPerDay
+            day = day.minusDays(1)
         }
         return streak
     }

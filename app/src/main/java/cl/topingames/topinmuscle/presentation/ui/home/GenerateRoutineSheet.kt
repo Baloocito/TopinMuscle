@@ -133,6 +133,25 @@ fun GenerateRoutineSheet(
                         )
                     }
                 }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    state.previewLines.forEach { line ->
+                        Text("• $line", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                OutlinedButton(
+                    onClick = onGenerate,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !state.isGenerating,
+                ) {
+                    Icon(Icons.Default.Refresh, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Generar otra distinta")
+                }
+                Text(
+                    "También puedes cambiar músculos, tiempo o equipo arriba y generar de nuevo.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = onSave, modifier = Modifier.weight(1f)) {
                         Icon(Icons.Default.Save, null, Modifier.size(18.dp))

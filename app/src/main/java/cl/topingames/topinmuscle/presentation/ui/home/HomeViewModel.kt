@@ -2,6 +2,7 @@ package cl.topingames.topinmuscle.presentation.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cl.topingames.topinmuscle.data.repository.ExerciseRepository
 import cl.topingames.topinmuscle.data.repository.ProfileRepository
 import cl.topingames.topinmuscle.data.repository.RoutineRepository
 import cl.topingames.topinmuscle.data.repository.WorkoutSessionRepository
@@ -29,13 +30,19 @@ data class HomeUiState(
     val generatedRoutine: Routine? = null,
     val isGenerating: Boolean = false,
     val generateError: String? = null,
+    val previewLines: List<String> = emptyList(),
 )
+
+/** Al cambiar cualquier opción, el resultado anterior deja de valer y se puede generar de nuevo. */
+private fun HomeUiState.withOptionsChanged() =
+    copy(generatedRoutine = null, previewLines = emptyList(), generateError = null)
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     private val routineRepo: RoutineRepository,
     private val sessionRepo: WorkoutSessionRepository,
     private val profileRepo: ProfileRepository,
+    private val exerciseRepo: ExerciseRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -74,20 +81,20 @@ class HomeViewModel @Inject constructor(
     fun showGenerateSheet() = _uiState.update { it.copy(showGenerateSheet = true) }
     fun hideGenerateSheet() = _uiState.update { it.copy(showGenerateSheet = false, generatedRoutine = null) }
 
-    fun setSpace(space: Space) = _uiState.update { it.copy(selectedSpace = space) }
-    fun setGoal(goal: WorkoutGoal) = _uiState.update { it.copy(selectedGoal = goal) }
-    fun setMinutes(minutes: Int) = _uiState.update { it.copy(selectedMinutes = minutes) }
+    fun setSpace(space: Space) = _uiState.update { it.copy(selectedSpace = space).withOptionsChanged() }
+    fun setGoal(goal: WorkoutGoal) = _uiState.update { it.copy(selectedGoal = goal).withOptionsChanged() }
+    fun setMinutes(minutes: Int) = _uiState.update { it.copy(selectedMinutes = minutes).withOptionsChanged() }
 
     fun toggleEquipment(eq: Equipment) = _uiState.update {
         val current = it.selectedEquipment.toMutableList()
         if (eq in current) current.remove(eq) else current.add(eq)
-        it.copy(selectedEquipment = current)
+        it.copy(selectedEquipment = current).withOptionsChanged()
     }
 
     fun toggleMuscle(muscle: MuscleGroup) = _uiState.update {
         val current = it.selectedMuscles.toMutableList()
         if (muscle in current) current.remove(muscle) else current.add(muscle)
-        it.copy(selectedMuscles = current)
+        it.copy(selectedMuscles = current).withOptionsChanged()
     }
 
     fun toggleCluster(cluster: MuscleCluster) = _uiState.update {
@@ -97,7 +104,7 @@ class HomeViewModel @Inject constructor(
         } else {
             cluster.muscles.forEach { m -> if (m !in current) current.add(m) }
         }
-        it.copy(selectedMuscles = current)
+        it.copy(selectedMuscles = current).withOptionsChanged()
     }
 
     fun generateRoutine() {
@@ -111,8 +118,13 @@ class HomeViewModel @Inject constructor(
                 targetMinutes = state.selectedMinutes,
                 targetMuscles = state.selectedMuscles,
             )
+            val lines = routine?.exercises?.map { re ->
+                val ex = exerciseRepo.findById(re.exerciseId)
+                "${ex?.name ?: re.exerciseId} · ${re.sets}×${re.reps}${if (ex?.isTimed == true) "s" else ""}"
+            } ?: emptyList()
             _uiState.update {
                 it.copy(
+                    previewLines = lines,
                     generatedRoutine = routine,
                     isGenerating = false,
                     generateError = if (routine == null) "No hay ejercicios para esa combinación. Prueba con más equipo, más espacio o menos músculos." else null,

@@ -33,6 +33,10 @@ interface WorkoutSessionDao {
     """)
     suspend fun countActiveDays(sinceMs: Long): Int
 
+    // Días (hora local) en que hubo al menos un entreno, del más reciente al más antiguo
+    @Query("SELECT DISTINCT date(startTimeMs / 1000, 'unixepoch', 'localtime') FROM workout_sessions ORDER BY 1 DESC")
+    suspend fun getActiveDays(): List<String>
+
     // Stats
     @Query("SELECT COUNT(*) FROM workout_sessions")
     fun getTotalWorkouts(): Flow<Int>
