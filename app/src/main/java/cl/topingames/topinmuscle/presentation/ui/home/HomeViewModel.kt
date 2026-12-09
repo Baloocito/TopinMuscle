@@ -2,6 +2,7 @@ package cl.topingames.topinmuscle.presentation.ui.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import cl.topingames.topinmuscle.data.repository.ProfileRepository
 import cl.topingames.topinmuscle.data.repository.RoutineRepository
 import cl.topingames.topinmuscle.data.repository.WorkoutSessionRepository
 import cl.topingames.topinmuscle.domain.model.*
@@ -17,6 +18,7 @@ data class HomeUiState(
     val totalMinutes: Int = 0,
     val weeklyVolume: List<Pair<String, Float>> = emptyList(),
     val isLoading: Boolean = true,
+    val userName: String = "",
     val showGenerateSheet: Boolean = false,
     // Generator form state
     val selectedSpace: Space = Space.MEDIUM,
@@ -32,12 +34,18 @@ data class HomeUiState(
 class HomeViewModel @Inject constructor(
     private val routineRepo: RoutineRepository,
     private val sessionRepo: WorkoutSessionRepository,
+    private val profileRepo: ProfileRepository,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            profileRepo.profile.collect { p ->
+                _uiState.update { it.copy(userName = p.name) }
+            }
+        }
         viewModelScope.launch {
             combine(
                 routineRepo.getAllRoutines(),
@@ -93,6 +101,17 @@ class HomeViewModel @Inject constructor(
                 targetMuscles = state.selectedMuscles,
             )
             _uiState.update { it.copy(generatedRoutine = routine, isGenerating = false) }
+        }
+    }
+
+    /** Guarda la rutina generada y recién entonces navega a entrenar. */
+    fun saveAndStart(onSaved: (String) -> Unit) {
+        viewModelScope.launch {
+            _uiState.value.generatedRoutine?.let { routine ->
+                routineRepo.saveRoutine(routine)
+                _uiState.update { it.copy(showGenerateSheet = false, generatedRoutine = null) }
+                onSaved(routine.id)
+            }
         }
     }
 

@@ -50,7 +50,7 @@ fun TopinMuscleNavHost() {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentDestination = navBackStackEntry?.destination
                 bottomNavScreens.forEach { screen ->
-                    val selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
+                    val selected = currentDestination?.hierarchy?.any { it.route?.startsWith(screen.route) == true } == true
                     NavigationBarItem(
                         icon = { Icon(screen.icon, contentDescription = screen.label) },
                         label = { Text(screen.label, style = MaterialTheme.typography.labelMedium) },

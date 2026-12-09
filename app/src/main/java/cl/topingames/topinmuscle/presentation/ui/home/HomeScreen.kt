@@ -37,8 +37,10 @@ fun HomeScreen(
             onToggleMuscle = viewModel::toggleMuscle,
             onGenerate = viewModel::generateRoutine,
             onSave = viewModel::saveGeneratedRoutine,
-            onStart = { routine ->
-                navController.navigate("${Screen.Workout.route}?routineId=${routine.id}")
+            onStart = {
+                viewModel.saveAndStart { id ->
+                    navController.navigate("${Screen.Workout.route}?routineId=$id")
+                }
             },
         )
     }
@@ -54,7 +56,7 @@ fun HomeScreen(
                             fontWeight = FontWeight.Black,
                         )
                         Text(
-                            "¡A entrenar, Xiombo!",
+                            if (state.userName.isNotBlank()) "¡A entrenar, ${state.userName}!" else "¡A entrenar!",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
