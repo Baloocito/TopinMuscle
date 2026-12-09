@@ -90,6 +90,16 @@ class HomeViewModel @Inject constructor(
         it.copy(selectedMuscles = current)
     }
 
+    fun toggleCluster(cluster: MuscleCluster) = _uiState.update {
+        val current = it.selectedMuscles.toMutableList()
+        if (cluster.muscles.all { m -> m in current }) {
+            current.removeAll(cluster.muscles.toSet())
+        } else {
+            cluster.muscles.forEach { m -> if (m !in current) current.add(m) }
+        }
+        it.copy(selectedMuscles = current)
+    }
+
     fun generateRoutine() {
         viewModelScope.launch {
             _uiState.update { it.copy(isGenerating = true, generateError = null) }

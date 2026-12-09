@@ -23,6 +23,14 @@ enum class MuscleGroup(val displayName: String, val side: BodySide) {
 
 enum class BodySide { FRONT, BACK }
 
+/** Atajos para elegir varios músculos de una vez. */
+enum class MuscleCluster(val displayName: String, val muscles: List<MuscleGroup>) {
+    PIERNA("Pierna", listOf(MuscleGroup.CUADRICEPS, MuscleGroup.GLUTEOS, MuscleGroup.ISQUIOTIBIALES, MuscleGroup.PANTORRILLAS)),
+    BRAZOS("Brazos", listOf(MuscleGroup.BICEPS, MuscleGroup.TRICEPS, MuscleGroup.ANTEBRAZOS)),
+    CORE("Core", listOf(MuscleGroup.ABDOMEN, MuscleGroup.OBLICUOS, MuscleGroup.LUMBAR)),
+    TORSO("Torso", listOf(MuscleGroup.PECHO, MuscleGroup.ESPALDA, MuscleGroup.HOMBROS, MuscleGroup.TRAPECIOS)),
+}
+
 enum class Space {
     SMALL,      // sin espacio — silla, pared
     MEDIUM,     // alfombra de yoga

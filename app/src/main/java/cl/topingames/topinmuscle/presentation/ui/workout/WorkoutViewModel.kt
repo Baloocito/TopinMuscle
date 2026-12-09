@@ -17,7 +17,6 @@ data class WorkoutUiState(
     val routine: Routine? = null,
     val activeWorkout: ActiveWorkout? = null,
     val isLoading: Boolean = true,
-    val routines: List<Routine> = emptyList(),
     val isFinished: Boolean = false,
     val restTimerSeconds: Int = 0,
     val isResting: Boolean = false,
@@ -47,9 +46,7 @@ class WorkoutViewModel @Inject constructor(
     private fun loadRoutine() {
         viewModelScope.launch {
             if (routineId == null) {
-                routineRepo.getAllRoutines().collect { list ->
-                    _uiState.update { it.copy(isLoading = false, routines = list) }
-                }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "No se especificó rutina") }
                 return@launch
             }
             val routine = routineRepo.getRoutineById(routineId)
@@ -80,10 +77,6 @@ class WorkoutViewModel @Inject constructor(
             routineRepo.markAsUsed(routineId)
             _uiState.update { it.copy(routine = routine, activeWorkout = activeWorkout, isLoading = false) }
         }
-    }
-
-    fun deleteRoutine(routine: Routine) {
-        viewModelScope.launch { routineRepo.deleteRoutine(routine) }
     }
 
     fun completeSet(exerciseIndex: Int, setIndex: Int, repsCompleted: Int, weightKg: Float = 0f) {

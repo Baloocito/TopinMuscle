@@ -25,6 +25,7 @@ fun GenerateRoutineSheet(
     onSetMinutes: (Int) -> Unit,
     onToggleEquipment: (Equipment) -> Unit,
     onToggleMuscle: (MuscleGroup) -> Unit,
+    onToggleCluster: (MuscleCluster) -> Unit,
     onGenerate: () -> Unit,
     onSave: () -> Unit,
     onStart: (Routine) -> Unit,
@@ -102,8 +103,8 @@ fun GenerateRoutineSheet(
             EquipmentChips(state.selectedEquipment, onToggleEquipment)
 
             // Músculos objetivo (opcional)
-            SectionLabel("Músculos objetivo (opcional)")
-            MuscleChips(state.selectedMuscles, onToggleMuscle)
+            SectionLabel("Músculos a trabajar (vacío = cuerpo completo)")
+            MuscleChips(state.selectedMuscles, onToggleMuscle, onToggleCluster)
 
             // Resultado generado
             if (state.generatedRoutine != null) {
@@ -125,7 +126,8 @@ fun GenerateRoutineSheet(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            "${routine.exercises.size} ejercicios · ${routine.estimatedMinutes} min",
+                            "${routine.exercises.size} ejercicios · ${routine.estimatedMinutes} min\nTrabaja: ${routine.targetMuscles.joinToString { it.displayName }}" +
+                                (if (routine.description.isNotBlank()) "\n${routine.description}" else ""),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -199,14 +201,29 @@ fun EquipmentChips(selected: List<Equipment>, onToggle: (Equipment) -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MuscleChips(selected: List<MuscleGroup>, onToggle: (MuscleGroup) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        MuscleGroup.entries.forEach { muscle ->
-            FilterChip(
-                selected = muscle in selected,
-                onClick = { onToggle(muscle) },
-                label = { Text(muscle.displayName) },
-            )
+fun MuscleChips(
+    selected: List<MuscleGroup>,
+    onToggle: (MuscleGroup) -> Unit,
+    onToggleCluster: (MuscleCluster) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MuscleCluster.entries.forEach { c ->
+                FilterChip(
+                    selected = c.muscles.all { it in selected },
+                    onClick = { onToggleCluster(c) },
+                    label = { Text(c.displayName, fontWeight = FontWeight.Bold) },
+                )
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MuscleGroup.entries.forEach { muscle ->
+                FilterChip(
+                    selected = muscle in selected,
+                    onClick = { onToggle(muscle) },
+                    label = { Text(muscle.displayName) },
+                )
+            }
         }
     }
 }

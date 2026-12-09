@@ -16,7 +16,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import cl.topingames.topinmuscle.domain.model.*
-import cl.topingames.topinmuscle.presentation.navigation.Screen
+import cl.topingames.topinmuscle.presentation.navigation.sessionRoute
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -35,11 +35,12 @@ fun HomeScreen(
             onSetMinutes = viewModel::setMinutes,
             onToggleEquipment = viewModel::toggleEquipment,
             onToggleMuscle = viewModel::toggleMuscle,
+            onToggleCluster = viewModel::toggleCluster,
             onGenerate = viewModel::generateRoutine,
             onSave = viewModel::saveGeneratedRoutine,
             onStart = {
                 viewModel.saveAndStart { id ->
-                    navController.navigate("${Screen.Workout.route}?routineId=$id")
+                    navController.navigate(sessionRoute(id))
                 }
             },
         )
@@ -114,7 +115,7 @@ fun HomeScreen(
                             RoutineCard(
                                 routine = routine,
                                 onClick = {
-                                    navController.navigate("${Screen.Workout.route}?routineId=${routine.id}")
+                                    navController.navigate(sessionRoute(routine.id))
                                 },
                             )
                         }

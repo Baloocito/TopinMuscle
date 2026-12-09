@@ -1,6 +1,7 @@
 package cl.topingames.topinmuscle.presentation.ui.workout
 
 import androidx.compose.animation.*
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -28,6 +29,20 @@ fun WorkoutScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
+    var confirmExit by remember { mutableStateOf(false) }
+    BackHandler(enabled = state.activeWorkout != null && !state.isFinished) { confirmExit = true }
+    if (confirmExit) {
+        AlertDialog(
+            onDismissRequest = { confirmExit = false },
+            title = { Text("¿Salir del entreno?") },
+            text = { Text("Se perderá el progreso de esta sesión. Si ya terminaste, usa \"Terminar\" para guardarlo.") },
+            confirmButton = {
+                TextButton(onClick = { confirmExit = false; navController.popBackStack() }) { Text("Salir sin guardar") }
+            },
+            dismissButton = { TextButton(onClick = { confirmExit = false }) { Text("Seguir") } },
+        )
+    }
+
     when {
         state.isLoading -> {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -50,12 +65,7 @@ fun WorkoutScreen(
             }
         }
         state.activeWorkout == null -> {
-            RoutinePicker(
-                routines = state.routines,
-                onSelect = { navController.navigate("${Screen.Workout.route}?routineId=${it.id}") },
-                onDelete = viewModel::deleteRoutine,
-                onGoHome = { navController.navigate(Screen.Home.route) },
-            )
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         else -> {
             val workout = state.activeWorkout ?: return
@@ -66,7 +76,7 @@ fun WorkoutScreen(
                     TopAppBar(
                         title = { Text(workout.routine.name, maxLines = 1) },
                         navigationIcon = {
-                            IconButton(onClick = { navController.popBackStack() }) {
+                            IconButton(onClick = { confirmExit = true }) {
                                 Icon(Icons.Default.Close, null)
                             }
                         },
@@ -327,71 +337,3 @@ fun WorkoutFinishedScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun RoutinePicker(
-    routines: List<cl.topingames.topinmuscle.domain.model.Routine>,
-    onSelect: (cl.topingames.topinmuscle.domain.model.Routine) -> Unit,
-    onDelete: (cl.topingames.topinmuscle.domain.model.Routine) -> Unit,
-    onGoHome: () -> Unit,
-) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Elige tu rutina", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
-        }
-    ) { padding ->
-        if (routines.isEmpty()) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.padding(32.dp),
-                ) {
-                    Text("🏋️", style = MaterialTheme.typography.displayMedium)
-                    Text("Aún no tienes rutinas", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        "Genera una desde Inicio y aparecerá aquí.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Button(onClick = onGoHome) { Text("Ir a Inicio") }
-                }
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(routines, key = { it.id }) { routine ->
-                    Card(
-                        onClick = { onSelect(routine) },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(16.dp).fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(routine.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                Text(
-                                    "${routine.exercises.size} ejercicios · ${routine.estimatedMinutes} min",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            IconButton(onClick = { onDelete(routine) }) {
-                                Icon(Icons.Default.Delete, "Eliminar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
-                            Icon(Icons.Default.PlayArrow, null, tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
