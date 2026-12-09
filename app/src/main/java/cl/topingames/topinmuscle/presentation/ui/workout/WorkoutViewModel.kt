@@ -3,7 +3,7 @@ package cl.topingames.topinmuscle.presentation.ui.workout
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import cl.topingames.topinmuscle.data.db.ExerciseData
+import cl.topingames.topinmuscle.data.repository.ExerciseRepository
 import cl.topingames.topinmuscle.data.repository.RoutineRepository
 import cl.topingames.topinmuscle.data.repository.WorkoutSessionRepository
 import cl.topingames.topinmuscle.domain.model.*
@@ -27,6 +27,7 @@ data class WorkoutUiState(
 @HiltViewModel
 class WorkoutViewModel @Inject constructor(
     private val routineRepo: RoutineRepository,
+    private val exerciseRepo: ExerciseRepository,
     private val sessionRepo: WorkoutSessionRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
@@ -57,7 +58,7 @@ class WorkoutViewModel @Inject constructor(
                 return@launch
             }
             val activeExercises = routine.exercises.sortedBy { it.order }.mapNotNull { re ->
-                ExerciseData.findById(re.exerciseId)?.let { ex ->
+                exerciseRepo.findById(re.exerciseId)?.let { ex ->
                     ActiveExercise(
                         exercise = ex,
                         targetSets = re.sets,
@@ -68,6 +69,12 @@ class WorkoutViewModel @Inject constructor(
                         }.toMutableList(),
                     )
                 }
+            }
+            if (activeExercises.isEmpty()) {
+                _uiState.update {
+                    it.copy(isLoading = false, errorMessage = "Esta rutina usa ejercicios que ya no existen. Genera una nueva.")
+                }
+                return@launch
             }
             val activeWorkout = ActiveWorkout(routine = routine, exercises = activeExercises)
             routineRepo.markAsUsed(routineId)

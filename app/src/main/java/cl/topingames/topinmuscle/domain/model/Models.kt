@@ -8,6 +8,7 @@ enum class MuscleGroup(val displayName: String, val side: BodySide) {
     PECHO("Pecho", BodySide.FRONT),
     HOMBROS("Hombros", BodySide.FRONT),
     BICEPS("Bíceps", BodySide.FRONT),
+    ANTEBRAZOS("Antebrazos", BodySide.FRONT),
     TRICEPS("Tríceps", BodySide.FRONT),
     ABDOMEN("Abdomen", BodySide.FRONT),
     OBLICUOS("Oblicuos", BodySide.FRONT),
@@ -34,8 +35,9 @@ enum class Equipment {
     WALL,           // pared
     DUMBBELLS,      // mancuernas
     RESISTANCE_BAND,// bandas
-    PULL_UP_BAR,    // barra de dominadas
+    BARBELL,        // barra
     BENCH,          // banco
+    GRIPPERS,       // pinzas de mano
 }
 
 enum class WorkoutGoal { STRENGTH, HYPERTROPHY, ENDURANCE, MOBILITY }
@@ -46,21 +48,29 @@ enum class SetType { NORMAL, WARMUP, DROPSET, FAILURE }
 
 // ─── Exercise ────────────────────────────────────────────────────────────────
 
-@Serializable
+/**
+ * Ejercicio del catálogo (assets/ejercicios.json).
+ * Si [isTimed], [defaultReps] son segundos (isométricos) en vez de repeticiones.
+ */
 data class Exercise(
     val id: String,
     val name: String,
-    val muscleGroups: List<MuscleGroup>,
+    val primaryMuscles: List<MuscleGroup>,
+    val secondaryMuscles: List<MuscleGroup> = emptyList(),
     val equipment: List<Equipment>,
     val spaceRequired: Space,
     val difficulty: DifficultyLevel,
-    val animationKey: String,           // key para el avatar (Phase 2)
-    val techniqueNotes: String = "",
+    val isCompound: Boolean = false,
+    val isTimed: Boolean = false,
     val defaultSets: Int = 3,
     val defaultReps: Int = 12,
-    val defaultRestSeconds: Int = 60,
-    val isBodyweight: Boolean = true,
-)
+    val defaultRestSeconds: Int = 45,
+    val setDurationSeconds: Int = 40,   // tiempo estimado de ejecución de un set
+    val techniqueNotes: String = "",
+    val animationKey: String = id,      // clave del avatar (Phase 2)
+) {
+    val muscleGroups: List<MuscleGroup> get() = primaryMuscles + secondaryMuscles
+}
 
 // ─── Routine / Split ─────────────────────────────────────────────────────────
 

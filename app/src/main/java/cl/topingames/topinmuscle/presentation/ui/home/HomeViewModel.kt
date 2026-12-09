@@ -28,6 +28,7 @@ data class HomeUiState(
     val selectedMuscles: List<MuscleGroup> = emptyList(),
     val generatedRoutine: Routine? = null,
     val isGenerating: Boolean = false,
+    val generateError: String? = null,
 )
 
 @HiltViewModel
@@ -91,7 +92,7 @@ class HomeViewModel @Inject constructor(
 
     fun generateRoutine() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isGenerating = true) }
+            _uiState.update { it.copy(isGenerating = true, generateError = null) }
             val state = _uiState.value
             val routine = routineRepo.generateRoutine(
                 availableEquipment = state.selectedEquipment,
@@ -100,7 +101,13 @@ class HomeViewModel @Inject constructor(
                 targetMinutes = state.selectedMinutes,
                 targetMuscles = state.selectedMuscles,
             )
-            _uiState.update { it.copy(generatedRoutine = routine, isGenerating = false) }
+            _uiState.update {
+                it.copy(
+                    generatedRoutine = routine,
+                    isGenerating = false,
+                    generateError = if (routine == null) "No hay ejercicios para esa combinación. Prueba con más equipo, más espacio o menos músculos." else null,
+                )
+            }
         }
     }
 

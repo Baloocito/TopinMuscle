@@ -147,6 +147,9 @@ fun GenerateRoutineSheet(
                     }
                 }
             } else {
+                state.generateError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                }
                 Button(
                     onClick = onGenerate,
                     modifier = Modifier.fillMaxWidth(),
@@ -179,8 +182,9 @@ fun EquipmentChips(selected: List<Equipment>, onToggle: (Equipment) -> Unit) {
         Equipment.WALL to "Pared",
         Equipment.DUMBBELLS to "Mancuernas",
         Equipment.RESISTANCE_BAND to "Bandas",
-        Equipment.PULL_UP_BAR to "Barra",
+        Equipment.BARBELL to "Barra",
         Equipment.BENCH to "Banco",
+        Equipment.GRIPPERS to "Pinzas",
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Equipment.entries.forEach { eq ->

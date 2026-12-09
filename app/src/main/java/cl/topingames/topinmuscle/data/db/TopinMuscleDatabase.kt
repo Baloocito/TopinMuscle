@@ -13,7 +13,7 @@ import cl.topingames.topinmuscle.data.db.entities.WorkoutSessionEntity
         RoutineEntity::class,
         WorkoutSessionEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)

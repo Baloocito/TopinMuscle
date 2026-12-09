@@ -209,7 +209,7 @@ fun ExerciseCard(
 
             // Muscle tags
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                exercise.exercise.muscleGroups.take(3).forEach { muscle ->
+                exercise.exercise.primaryMuscles.take(3).forEach { muscle ->
                     SuggestionChip(
                         onClick = {},
                         label = { Text(muscle.displayName, style = MaterialTheme.typography.labelSmall) },
@@ -222,6 +222,7 @@ fun ExerciseCard(
                 SetRow(
                     set = set,
                     targetReps = exercise.targetReps,
+                    isTimed = exercise.exercise.isTimed,
                     onComplete = { reps, weight ->
                         onCompleteSet(exerciseIndex, setIdx, reps, weight)
                     },
@@ -232,7 +233,7 @@ fun ExerciseCard(
 }
 
 @Composable
-fun SetRow(set: ActiveSet, targetReps: Int, onComplete: (Int, Float) -> Unit) {
+fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete: (Int, Float) -> Unit) {
     var reps by remember(set.setNumber) { mutableStateOf(set.repsCompleted.toString()) }
     var weight by remember(set.setNumber) { mutableStateOf(if (set.weightKg > 0) set.weightKg.toString() else "") }
 
@@ -260,21 +261,23 @@ fun SetRow(set: ActiveSet, targetReps: Int, onComplete: (Int, Float) -> Unit) {
         OutlinedTextField(
             value = reps,
             onValueChange = { reps = it.filter { c -> c.isDigit() } },
-            label = { Text("Reps") },
+            label = { Text(if (isTimed) "Seg" else "Reps") },
             modifier = Modifier.weight(1f),
             singleLine = true,
             enabled = !set.completed,
         )
 
-        // Weight field
-        OutlinedTextField(
-            value = weight,
-            onValueChange = { weight = it },
-            label = { Text("kg") },
-            modifier = Modifier.weight(1f),
-            singleLine = true,
-            enabled = !set.completed,
-        )
+        // Weight field (no aplica a ejercicios por tiempo)
+        if (!isTimed) {
+            OutlinedTextField(
+                value = weight,
+                onValueChange = { weight = it },
+                label = { Text("kg") },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                enabled = !set.completed,
+            )
+        }
 
         // Complete button
         if (!set.completed) {
