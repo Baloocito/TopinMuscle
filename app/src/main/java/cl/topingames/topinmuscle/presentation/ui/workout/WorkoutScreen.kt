@@ -217,6 +217,15 @@ fun ExerciseCard(
                 )
             }
 
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+            TextButton(
+                onClick = {
+                    val q = java.net.URLEncoder.encode("como hacer ${exercise.exercise.name} ejercicio", "UTF-8")
+                    uriHandler.openUri("https://www.youtube.com/results?search_query=$q")
+                },
+                contentPadding = PaddingValues(0.dp),
+            ) { Text("▶ Ver cómo se hace") }
+
             HorizontalDivider()
 
             // Muscle tags
@@ -239,6 +248,10 @@ fun ExerciseCard(
                         it == cl.topingames.topinmuscle.domain.model.Equipment.DUMBBELLS ||
                             it == cl.topingames.topinmuscle.domain.model.Equipment.BARBELL
                     },
+                    usesBand = !exercise.exercise.isTimed && exercise.exercise.equipment.any {
+                        it == cl.topingames.topinmuscle.domain.model.Equipment.RESISTANCE_BAND ||
+                            it == cl.topingames.topinmuscle.domain.model.Equipment.GRIPPERS
+                    },
                     onComplete = { reps, weight ->
                         onCompleteSet(exerciseIndex, setIdx, reps, weight)
                     },
@@ -249,9 +262,10 @@ fun ExerciseCard(
 }
 
 @Composable
-fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, usesWeight: Boolean = false, onComplete: (Int, Float) -> Unit) {
+fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, usesWeight: Boolean = false, usesBand: Boolean = false, onComplete: (Int, Float) -> Unit) {
     var reps by remember(set.setNumber) { mutableStateOf(set.repsCompleted.toString()) }
     var weight by remember(set.setNumber) { mutableStateOf(if (set.weightKg > 0) set.weightKg.toString() else "") }
+    var bandLevel by remember(set.setNumber) { mutableStateOf(if (set.weightKg in 1f..3f) set.weightKg.toInt() else 2) }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -294,11 +308,19 @@ fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, usesWeight
             )
         }
 
+        if (usesBand) {
+            AssistChip(
+                onClick = { if (!set.completed) bandLevel = bandLevel % 3 + 1 },
+                label = { Text(listOf("Suave", "Media", "Fuerte")[bandLevel - 1], maxLines = 1) },
+                modifier = Modifier.weight(1.2f),
+            )
+        }
+
         // Complete button
         if (!set.completed) {
             IconButton(
                 onClick = {
-                    onComplete(reps.toIntOrNull() ?: targetReps, if (usesWeight) weight.toFloatOrNull() ?: 0f else 0f)
+                    onComplete(reps.toIntOrNull() ?: targetReps, if (usesWeight) weight.toFloatOrNull() ?: 0f else if (usesBand) bandLevel.toFloat() else 0f)
                 }
             ) {
                 Icon(
