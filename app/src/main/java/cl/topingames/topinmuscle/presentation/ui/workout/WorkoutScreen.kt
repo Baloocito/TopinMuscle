@@ -235,6 +235,10 @@ fun ExerciseCard(
                     set = set,
                     targetReps = exercise.targetReps,
                     isTimed = exercise.exercise.isTimed,
+                    usesWeight = !exercise.exercise.isTimed && exercise.exercise.equipment.any {
+                        it == cl.topingames.topinmuscle.domain.model.Equipment.DUMBBELLS ||
+                            it == cl.topingames.topinmuscle.domain.model.Equipment.BARBELL
+                    },
                     onComplete = { reps, weight ->
                         onCompleteSet(exerciseIndex, setIdx, reps, weight)
                     },
@@ -245,8 +249,9 @@ fun ExerciseCard(
 }
 
 @Composable
-fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete: (Int, Float) -> Unit) {
+fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, usesWeight: Boolean = false, onComplete: (Int, Float) -> Unit) {
     var reps by remember(set.setNumber) { mutableStateOf(set.repsCompleted.toString()) }
+    var weight by remember(set.setNumber) { mutableStateOf(if (set.weightKg > 0) set.weightKg.toString() else "") }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -278,11 +283,22 @@ fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete
             enabled = !set.completed,
         )
 
+        if (usesWeight) {
+            OutlinedTextField(
+                value = weight,
+                onValueChange = { weight = it.filter { c -> c.isDigit() || c == '.' } },
+                label = { Text("kg") },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                enabled = !set.completed,
+            )
+        }
+
         // Complete button
         if (!set.completed) {
             IconButton(
                 onClick = {
-                    onComplete(reps.toIntOrNull() ?: targetReps, 0f)
+                    onComplete(reps.toIntOrNull() ?: targetReps, if (usesWeight) weight.toFloatOrNull() ?: 0f else 0f)
                 }
             ) {
                 Icon(
