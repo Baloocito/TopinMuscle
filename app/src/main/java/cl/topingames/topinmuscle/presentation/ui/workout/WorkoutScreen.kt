@@ -15,6 +15,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import android.media.AudioManager
+import android.media.ToneGenerator
+import kotlinx.coroutines.delay
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -30,6 +34,12 @@ fun WorkoutScreen(
     viewModel: WorkoutViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val view = LocalView.current
+    DisposableEffect(Unit) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+    var tabata by rememberSaveable { mutableStateOf(false) }
 
     var confirmExit by remember { mutableStateOf(false) }
     BackHandler(enabled = state.activeWorkout != null && !state.isFinished) { confirmExit = true }
@@ -134,7 +144,10 @@ fun WorkoutScreen(
                                 ExerciseCard(
                                     exercise = currentExercise,
                                     exerciseIndex = workout.currentExerciseIndex,
-                                    onCompleteSet = viewModel::completeSet,
+                                    onCompleteSet = { e, i, r, w -> viewModel.completeSet(e, i, r, w) },
+                                    onTabataSet = { e, i, secs -> viewModel.completeSet(e, i, secs, 0f, startRest = false) },
+                                    tabata = tabata,
+                                    onToggleTabata = { tabata = !tabata },
                                 )
                             }
                         }
@@ -204,6 +217,9 @@ fun ExerciseCard(
     exercise: ActiveExercise,
     exerciseIndex: Int,
     onCompleteSet: (Int, Int, Int, Float) -> Unit,
+    onTabataSet: (Int, Int, Int) -> Unit,
+    tabata: Boolean,
+    onToggleTabata: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -273,6 +289,15 @@ fun ExerciseCard(
                 }
             }
 
+            FilterChip(
+                selected = tabata,
+                onClick = onToggleTabata,
+                label = { Text("⏱ Modo Tabata (con todo)") },
+            )
+
+            if (tabata) {
+                TabataPanel(exercise, exerciseIndex, onTabataSet)
+            } else
             // Sets
             exercise.sets.forEachIndexed { setIdx, set ->
                 SetRow(
@@ -401,6 +426,98 @@ fun WorkoutFinishedScreen(
             if (saved) {
                 OutlinedButton(onClick = onHistory, modifier = Modifier.fillMaxWidth()) { Text("Ver historial") }
             }
+        }
+    }
+}
+
+
+private enum class TabataPhase { IDLE, READY, WORK, REST, DONE }
+
+@Composable
+private fun TabataPanel(
+    exercise: ActiveExercise,
+    exerciseIndex: Int,
+    onSetDone: (Int, Int, Int) -> Unit,
+) {
+    var workSecs by rememberSaveable { mutableStateOf(30) }
+    var phase by remember { mutableStateOf(if (exercise.sets.all { it.completed }) TabataPhase.DONE else TabataPhase.IDLE) }
+    var remaining by remember { mutableStateOf(0) }
+    var currentSet by remember { mutableStateOf(exercise.sets.indexOfFirst { !it.completed }.coerceAtLeast(0)) }
+    var running by remember { mutableStateOf(false) }
+    val restSecs = exercise.restSeconds.coerceAtLeast(5)
+    val doneCb by rememberUpdatedState(onSetDone)
+
+    val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 100) }
+    DisposableEffect(Unit) { onDispose { tone.release() } }
+
+    LaunchedEffect(running) {
+        if (!running) return@LaunchedEffect
+        val total = exercise.sets.size
+        suspend fun countdown(p: TabataPhase, secs: Int) {
+            phase = p
+            remaining = secs
+            while (remaining > 0) {
+                if (remaining <= 3) tone.startTone(ToneGenerator.TONE_PROP_BEEP, 120)
+                delay(1000)
+                remaining--
+            }
+        }
+        countdown(TabataPhase.READY, 5)
+        while (currentSet < total) {
+            tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 400)
+            countdown(TabataPhase.WORK, workSecs)
+            tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 600)
+            doneCb(exerciseIndex, currentSet, workSecs)
+            currentSet++
+            if (currentSet < total) countdown(TabataPhase.REST, restSecs)
+        }
+        tone.startTone(ToneGenerator.TONE_CDMA_ABBR_ALERT, 1000)
+        phase = TabataPhase.DONE
+        running = false
+    }
+
+    val color = when (phase) {
+        TabataPhase.WORK -> MaterialTheme.colorScheme.primary
+        TabataPhase.REST -> MaterialTheme.colorScheme.tertiary
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            when (phase) {
+                TabataPhase.IDLE -> "Serie ${currentSet + 1} de ${exercise.sets.size}"
+                TabataPhase.READY -> "¡PREPÁRATE!"
+                TabataPhase.WORK -> "¡TRABAJA! · serie ${currentSet + 1} de ${exercise.sets.size}"
+                TabataPhase.REST -> "DESCANSA · sigue la serie ${currentSet + 1}"
+                TabataPhase.DONE -> "¡Ejercicio listo! Pasa al siguiente"
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = color,
+        )
+        if (phase != TabataPhase.IDLE && phase != TabataPhase.DONE) {
+            Text("$remaining", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black, color = color)
+        }
+        if (phase == TabataPhase.IDLE) {
+            AssistChip(
+                onClick = { workSecs = when (workSecs) { 20 -> 30; 30 -> 40; 40 -> 45; else -> 20 } },
+                label = { Text("Trabajo: ${workSecs}s · Descanso: ${restSecs}s (toca para cambiar)") },
+            )
+            Text(
+                "Haz todas las repeticiones que puedas en el tiempo. Suena un pitido en los últimos 3 segundos.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (phase != TabataPhase.DONE) {
+            Button(
+                onClick = {
+                    if (running) { running = false; phase = TabataPhase.IDLE } else running = true
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(if (running) "Detener" else if (currentSet > 0) "Continuar" else "Empezar") }
         }
     }
 }

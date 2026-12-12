@@ -80,7 +80,7 @@ class WorkoutViewModel @Inject constructor(
         }
     }
 
-    fun completeSet(exerciseIndex: Int, setIndex: Int, repsCompleted: Int, weightKg: Float = 0f) {
+    fun completeSet(exerciseIndex: Int, setIndex: Int, repsCompleted: Int, weightKg: Float = 0f, startRest: Boolean = true) {
         val workout = _uiState.value.activeWorkout ?: return
         val exercise = workout.exercises.getOrNull(exerciseIndex) ?: return
         if (setIndex !in exercise.sets.indices) return
@@ -90,7 +90,7 @@ class WorkoutViewModel @Inject constructor(
         val newExercises = workout.exercises.toMutableList().also {
             it[exerciseIndex] = exercise.copy(sets = newSets)
         }
-        startRestTimer(exercise.restSeconds)
+        if (startRest) startRestTimer(exercise.restSeconds)
         _uiState.update { it.copy(activeWorkout = workout.copy(exercises = newExercises)) }
     }
 
