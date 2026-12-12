@@ -247,7 +247,6 @@ fun ExerciseCard(
 @Composable
 fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete: (Int, Float) -> Unit) {
     var reps by remember(set.setNumber) { mutableStateOf(set.repsCompleted.toString()) }
-    var weight by remember(set.setNumber) { mutableStateOf(if (set.weightKg > 0) set.weightKg.toString() else "") }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -279,23 +278,11 @@ fun SetRow(set: ActiveSet, targetReps: Int, isTimed: Boolean = false, onComplete
             enabled = !set.completed,
         )
 
-        // Weight field (no aplica a ejercicios por tiempo)
-        if (!isTimed) {
-            OutlinedTextField(
-                value = weight,
-                onValueChange = { weight = it },
-                label = { Text("kg") },
-                modifier = Modifier.weight(1f),
-                singleLine = true,
-                enabled = !set.completed,
-            )
-        }
-
         // Complete button
         if (!set.completed) {
             IconButton(
                 onClick = {
-                    onComplete(reps.toIntOrNull() ?: targetReps, weight.toFloatOrNull() ?: 0f)
+                    onComplete(reps.toIntOrNull() ?: targetReps, 0f)
                 }
             ) {
                 Icon(
