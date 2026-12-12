@@ -77,6 +77,7 @@ data class Exercise(
     val defaultRestSeconds: Int = 45,
     val setDurationSeconds: Int = 40,   // tiempo estimado de ejecución de un set
     val techniqueNotes: String = "",
+    val steps: List<String> = emptyList(),
     val animationKey: String = id,      // clave del avatar (Phase 2)
 ) {
     val muscleGroups: List<MuscleGroup> get() = primaryMuscles + secondaryMuscles

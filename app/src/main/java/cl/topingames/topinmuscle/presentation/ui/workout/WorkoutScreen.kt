@@ -218,13 +218,28 @@ fun ExerciseCard(
             }
 
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-            TextButton(
-                onClick = {
-                    val q = java.net.URLEncoder.encode("como hacer ${exercise.exercise.name} ejercicio", "UTF-8")
-                    uriHandler.openUri("https://www.youtube.com/results?search_query=$q")
-                },
-                contentPadding = PaddingValues(0.dp),
-            ) { Text("▶ Ver cómo se hace") }
+            var showSteps by remember(exercise.exercise.id) { mutableStateOf(false) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (exercise.exercise.steps.isNotEmpty()) {
+                    TextButton(onClick = { showSteps = !showSteps }, contentPadding = PaddingValues(0.dp)) {
+                        Text(if (showSteps) "▲ Ocultar pasos" else "▼ Cómo se hace")
+                    }
+                }
+                TextButton(
+                    onClick = {
+                        val q = java.net.URLEncoder.encode("como hacer ${exercise.exercise.name} ejercicio", "UTF-8")
+                        uriHandler.openUri("https://www.youtube.com/results?search_query=$q")
+                    },
+                    contentPadding = PaddingValues(0.dp),
+                ) { Text("▶ Ver video") }
+            }
+            if (showSteps) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    exercise.exercise.steps.forEachIndexed { i, step ->
+                        Text("${i + 1}. $step", style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
 
             HorizontalDivider()
 

@@ -56,7 +56,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Cuerpo en linea recta, codos a 45 grados del torso."
+      "tip": "Cuerpo en linea recta, codos a 45 grados del torso.",
+      "pasos": [
+        "Manos bajo los hombros, cuerpo recto de cabeza a talones.",
+        "Baja el pecho hasta casi tocar el suelo con los codos a 45°.",
+        "Empuja el suelo hasta estirar los brazos sin hundir la cadera."
+      ]
     },
     {
       "id": "flexion_rodillas",
@@ -79,7 +84,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Version facil: baja el pecho hasta casi tocar el mat."
+      "tip": "Version facil: baja el pecho hasta casi tocar el mat.",
+      "pasos": [
+        "Apoya las rodillas en el mat y manos bajo los hombros.",
+        "Baja el pecho manteniendo recta la línea de rodillas a cabeza.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "flexion_inclinada",
@@ -102,7 +112,12 @@
       "reps": 15,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Asegura la silla contra la pared para que no se mueva."
+      "tip": "Asegura la silla contra la pared para que no se mueva.",
+      "pasos": [
+        "Apoya las manos en el borde de la silla (afírmala contra la pared).",
+        "Cuerpo recto, baja el pecho hacia la silla.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "flexion_declinada",
@@ -126,7 +141,12 @@
       "reps": 10,
       "descanso_seg": 60,
       "duracion_set_seg": 40,
-      "tip": "Enfatiza la parte alta del pecho. No dejes caer la cadera."
+      "tip": "Enfatiza la parte alta del pecho. No dejes caer la cadera.",
+      "pasos": [
+        "Pies sobre la silla y manos en el suelo, algo más abiertas que los hombros.",
+        "Baja el pecho sin dejar caer la cadera.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "press_suelo_mancuerna",
@@ -149,7 +169,12 @@
       "reps": 12,
       "descanso_seg": 60,
       "duracion_set_seg": 40,
-      "tip": "Con una sola mancuerna: toma con ambas manos o trabaja un brazo y cambia. Codos tocan el suelo suave."
+      "tip": "Con una sola mancuerna: toma con ambas manos o trabaja un brazo y cambia. Codos tocan el suelo suave.",
+      "pasos": [
+        "Acuéstate boca arriba con rodillas flexionadas y la mancuerna sobre el pecho.",
+        "Baja los codos hasta tocar el suelo suavemente.",
+        "Empuja la mancuerna hacia el techo y estira los brazos."
+      ]
     },
     {
       "id": "aperturas_suelo_mancuerna",
@@ -171,7 +196,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Codos ligeramente flexionados, imagina abrazar un arbol."
+      "tip": "Codos ligeramente flexionados, imagina abrazar un arbol.",
+      "pasos": [
+        "Acostado, mancuernas sobre el pecho con codos apenas flexionados.",
+        "Abre los brazos hacia los lados hasta que los codos toquen el suelo.",
+        "Vuelve a juntarlas arriba como si abrazaras un árbol."
+      ]
     },
     {
       "id": "press_banco_barra",
@@ -195,7 +225,12 @@
       "reps": 8,
       "descanso_seg": 90,
       "duracion_set_seg": 45,
-      "tip": "Omoplatos juntos y pies firmes. Pide ayuda si subes mucho el peso."
+      "tip": "Omoplatos juntos y pies firmes. Pide ayuda si subes mucho el peso.",
+      "pasos": [
+        "Acuéstate en el banco con pies firmes y omóplatos juntos.",
+        "Baja la barra controlada hasta rozar el pecho.",
+        "Empuja hasta estirar los brazos. Usa ayuda si el peso es alto."
+      ]
     },
     {
       "id": "pike_pushup",
@@ -218,7 +253,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 35,
-      "tip": "Cadera alta en V invertida, la cabeza baja entre los brazos."
+      "tip": "Cadera alta en V invertida, la cabeza baja entre los brazos.",
+      "pasos": [
+        "Forma una V invertida: cadera alta, manos y pies en el suelo.",
+        "Dobla los codos y baja la cabeza entre los brazos.",
+        "Empuja de vuelta a la V."
+      ]
     },
     {
       "id": "press_militar_mancuerna",
@@ -241,7 +281,12 @@
       "reps": 10,
       "descanso_seg": 60,
       "duracion_set_seg": 40,
-      "tip": "Abdomen apretado, no arquees la espalda. Puedes hacerlo sentado."
+      "tip": "Abdomen apretado, no arquees la espalda. Puedes hacerlo sentado.",
+      "pasos": [
+        "De pie o sentado, mancuernas a la altura de los hombros.",
+        "Empuja hacia arriba hasta estirar los brazos sin arquear la espalda.",
+        "Baja controlado hasta los hombros."
+      ]
     },
     {
       "id": "elevaciones_laterales",
@@ -263,7 +308,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Sube hasta la altura del hombro, codo apenas flexionado. Sin balanceo."
+      "tip": "Sube hasta la altura del hombro, codo apenas flexionado. Sin balanceo.",
+      "pasos": [
+        "De pie, mancuernas a los costados con codos apenas flexionados.",
+        "Sube los brazos a los lados hasta la altura de los hombros.",
+        "Baja lento en 2 segundos, sin balancear el cuerpo."
+      ]
     },
     {
       "id": "elevaciones_frontales",
@@ -285,7 +335,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Controla la bajada, 2 segundos."
+      "tip": "Controla la bajada, 2 segundos.",
+      "pasos": [
+        "De pie, mancuernas frente a los muslos.",
+        "Sube los brazos al frente hasta la altura de los hombros.",
+        "Baja controlado en 2 segundos."
+      ]
     },
     {
       "id": "pajaros_inclinado",
@@ -308,7 +363,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Torso inclinado, abre el brazo hacia el lado apretando la escapula."
+      "tip": "Torso inclinado, abre el brazo hacia el lado apretando la escapula.",
+      "pasos": [
+        "Inclina el torso con espalda recta y mancuernas colgando.",
+        "Abre los brazos hacia los lados juntando las escápulas.",
+        "Baja lento sin impulso."
+      ]
     },
     {
       "id": "flexion_diamante",
@@ -331,7 +391,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 35,
-      "tip": "Manos juntas formando un diamante. Si cuesta, hazla con rodillas apoyadas."
+      "tip": "Manos juntas formando un diamante. Si cuesta, hazla con rodillas apoyadas.",
+      "pasos": [
+        "Junta las manos bajo el pecho formando un diamante con índices y pulgares.",
+        "Baja el pecho hacia las manos con codos cerca del cuerpo.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "fondos_silla",
@@ -354,7 +419,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 35,
-      "tip": "Espalda pegada a la silla, no bajes mas de 90 grados en el codo."
+      "tip": "Espalda pegada a la silla, no bajes mas de 90 grados en el codo.",
+      "pasos": [
+        "Manos en el borde de la silla, caderas al frente, piernas estiradas o dobladas.",
+        "Baja doblando los codos hasta unos 90°, espalda cerca de la silla.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "extension_triceps_sobre_cabeza",
@@ -374,7 +444,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Codos apuntando al techo y quietos; solo se mueve el antebrazo."
+      "tip": "Codos apuntando al techo y quietos; solo se mueve el antebrazo.",
+      "pasos": [
+        "Sostén la mancuerna con ambas manos sobre la cabeza.",
+        "Dobla los codos llevando la mancuerna detrás de la cabeza; los codos no se mueven.",
+        "Estira los brazos hacia arriba."
+      ]
     },
     {
       "id": "patada_triceps",
@@ -396,7 +471,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 35,
-      "tip": "Codo pegado al costado y alto, extiende completo y aprieta."
+      "tip": "Codo pegado al costado y alto, extiende completo y aprieta.",
+      "pasos": [
+        "Torso inclinado, codo pegado al costado y alto, mancuerna en la mano.",
+        "Estira el brazo hacia atrás hasta quedar recto.",
+        "Vuelve lento doblando el codo."
+      ]
     },
     {
       "id": "curl_biceps",
@@ -418,7 +498,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Codo fijo al costado, sin balancear el torso."
+      "tip": "Codo fijo al costado, sin balancear el torso.",
+      "pasos": [
+        "De pie, mancuernas a los costados con palmas al frente.",
+        "Sube doblando los codos, sin mover los hombros ni balancear.",
+        "Baja lento hasta estirar los brazos."
+      ]
     },
     {
       "id": "curl_martillo",
@@ -439,7 +524,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Agarre neutro (palma hacia el cuerpo). Trabaja tambien el antebrazo."
+      "tip": "Agarre neutro (palma hacia el cuerpo). Trabaja tambien el antebrazo.",
+      "pasos": [
+        "De pie, mancuernas con las palmas mirando el cuerpo.",
+        "Sube doblando el codo manteniendo ese agarre.",
+        "Baja lento."
+      ]
     },
     {
       "id": "curl_concentrado",
@@ -459,7 +549,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Sentado, codo apoyado en la parte interna del muslo. Sube lento, baja mas lento."
+      "tip": "Sentado, codo apoyado en la parte interna del muslo. Sube lento, baja mas lento.",
+      "pasos": [
+        "Sentado, apoya el codo en la parte interna del muslo con la mancuerna colgando.",
+        "Sube la mancuerna hacia el hombro, lento.",
+        "Baja aún más lento hasta estirar el brazo."
+      ]
     },
     {
       "id": "curl_banda",
@@ -481,7 +576,12 @@
       "reps": 15,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Pisa la banda con ambos pies. La tension es mayor arriba."
+      "tip": "Pisa la banda con ambos pies. La tension es mayor arriba.",
+      "pasos": [
+        "Pisa la banda con ambos pies y sujeta los extremos.",
+        "Sube doblando los codos, pegados al cuerpo.",
+        "Baja lento manteniendo tensión."
+      ]
     },
     {
       "id": "pinzas_antebrazo",
@@ -501,7 +601,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "Cierra completo y suelta lento. Haz ambas manos."
+      "tip": "Cierra completo y suelta lento. Haz ambas manos.",
+      "pasos": [
+        "Sujeta la pinza con la palma abierta.",
+        "Ciérrala por completo con la mano.",
+        "Suelta lento. Repite con la otra mano."
+      ]
     },
     {
       "id": "remo_un_brazo",
@@ -525,7 +630,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Apoya mano y rodilla en silla o cama. Lleva el codo hacia la cadera."
+      "tip": "Apoya mano y rodilla en silla o cama. Lleva el codo hacia la cadera.",
+      "pasos": [
+        "Apoya una mano y rodilla en una silla o cama, espalda recta.",
+        "Tira la mancuerna hacia la cadera llevando el codo atrás.",
+        "Baja controlado. Luego cambia de brazo."
+      ]
     },
     {
       "id": "remo_banda",
@@ -548,7 +658,12 @@
       "reps": 15,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Sentado con piernas extendidas, junta las escapulas al tirar."
+      "tip": "Sentado con piernas extendidas, junta las escapulas al tirar.",
+      "pasos": [
+        "Sentado con piernas estiradas y la banda en los pies.",
+        "Tira de los extremos hacia el abdomen juntando las escápulas.",
+        "Vuelve lento sin encorvar la espalda."
+      ]
     },
     {
       "id": "pullover_mancuerna",
@@ -571,7 +686,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Acostado, brazos casi rectos, baja detras de la cabeza hasta sentir estiramiento."
+      "tip": "Acostado, brazos casi rectos, baja detras de la cabeza hasta sentir estiramiento.",
+      "pasos": [
+        "Acostado, sostén la mancuerna sobre el pecho con brazos casi rectos.",
+        "Llévala hacia atrás de la cabeza hasta sentir estiramiento.",
+        "Vuelve sobre el pecho."
+      ]
     },
     {
       "id": "remo_barra",
@@ -595,7 +715,12 @@
       "reps": 8,
       "descanso_seg": 90,
       "duracion_set_seg": 45,
-      "tip": "Espalda neutra, torso a 45 grados, tira hacia el ombligo."
+      "tip": "Espalda neutra, torso a 45 grados, tira hacia el ombligo.",
+      "pasos": [
+        "Torso inclinado a 45° con espalda neutra y la barra colgando.",
+        "Tira de la barra hacia el ombligo.",
+        "Baja controlado."
+      ]
     },
     {
       "id": "superman",
@@ -618,7 +743,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Sube brazos y piernas a la vez, pausa 1 segundo arriba."
+      "tip": "Sube brazos y piernas a la vez, pausa 1 segundo arriba.",
+      "pasos": [
+        "Acostado boca abajo con brazos estirados al frente.",
+        "Sube brazos y piernas a la vez.",
+        "Pausa 1 segundo arriba y baja lento."
+      ]
     },
     {
       "id": "encogimientos_mancuerna",
@@ -640,7 +770,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "Sube los hombros hacia las orejas, sin rotar. Pausa arriba."
+      "tip": "Sube los hombros hacia las orejas, sin rotar. Pausa arriba.",
+      "pasos": [
+        "De pie con mancuernas a los costados.",
+        "Sube los hombros hacia las orejas, sin girarlos.",
+        "Pausa arriba y baja lento."
+      ]
     },
     {
       "id": "y_t_w_suelo",
@@ -663,7 +798,12 @@
       "reps": 8,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Boca abajo en el mat, forma Y, T y W con los brazos. Pulgares arriba."
+      "tip": "Boca abajo en el mat, forma Y, T y W con los brazos. Pulgares arriba.",
+      "pasos": [
+        "Boca abajo en el mat, frente apoyada.",
+        "Levanta los brazos formando una Y, luego una T y luego una W.",
+        "Pulgares hacia arriba, aprieta las escápulas en cada forma."
+      ]
     },
     {
       "id": "bird_dog",
@@ -687,7 +827,12 @@
       "reps": 10,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Brazo y pierna contraria extendidos, cadera sin girar."
+      "tip": "Brazo y pierna contraria extendidos, cadera sin girar.",
+      "pasos": [
+        "En cuatro apoyos, manos bajo hombros y rodillas bajo caderas.",
+        "Estira un brazo y la pierna contraria hasta quedar en línea.",
+        "Vuelve y cambia de lado sin girar la cadera."
+      ]
     },
     {
       "id": "buenos_dias",
@@ -710,7 +855,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Bisagra de cadera con espalda recta, manos en la nuca."
+      "tip": "Bisagra de cadera con espalda recta, manos en la nuca.",
+      "pasos": [
+        "De pie con manos en la nuca y rodillas apenas flexionadas.",
+        "Lleva la cadera atrás e inclina el torso con espalda recta.",
+        "Sube empujando la cadera al frente."
+      ]
     },
     {
       "id": "plancha",
@@ -733,7 +883,12 @@
       "tiempo_seg": 30,
       "descanso_seg": 30,
       "duracion_set_seg": 30,
-      "tip": "Cuerpo recto, gluteos apretados, no dejes caer la cadera."
+      "tip": "Cuerpo recto, gluteos apretados, no dejes caer la cadera.",
+      "pasos": [
+        "Apoya antebrazos y puntas de los pies, codos bajo los hombros.",
+        "Cuerpo recto, glúteos y abdomen apretados.",
+        "Mantén la posición respirando, sin dejar caer la cadera."
+      ]
     },
     {
       "id": "crunch",
@@ -753,7 +908,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Sube solo los omoplatos, no tires del cuello."
+      "tip": "Sube solo los omoplatos, no tires del cuello.",
+      "pasos": [
+        "Acostado, rodillas flexionadas y manos junto a la cabeza.",
+        "Sube solo los omóplatos contrayendo el abdomen.",
+        "Baja lento sin tirar del cuello."
+      ]
     },
     {
       "id": "elevacion_piernas",
@@ -775,7 +935,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Lumbar pegada al suelo, baja las piernas sin tocar."
+      "tip": "Lumbar pegada al suelo, baja las piernas sin tocar.",
+      "pasos": [
+        "Acostado, lumbar pegada al suelo y piernas estiradas.",
+        "Sube las piernas hasta vertical.",
+        "Baja lento sin tocar el suelo."
+      ]
     },
     {
       "id": "bicicleta_abdominal",
@@ -796,7 +961,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Codo hacia rodilla contraria, ritmo controlado."
+      "tip": "Codo hacia rodilla contraria, ritmo controlado.",
+      "pasos": [
+        "Acostado, manos tras la cabeza y piernas en el aire.",
+        "Lleva un codo hacia la rodilla contraria mientras estiras la otra pierna.",
+        "Alterna a ritmo controlado."
+      ]
     },
     {
       "id": "mountain_climbers",
@@ -819,7 +989,12 @@
       "tiempo_seg": 30,
       "descanso_seg": 30,
       "duracion_set_seg": 30,
-      "tip": "Cadera baja, rodillas al pecho rapido. Cuidado con el ruido si hay vecinos abajo."
+      "tip": "Cadera baja, rodillas al pecho rapido. Cuidado con el ruido si hay vecinos abajo.",
+      "pasos": [
+        "Posición de plancha alta con manos bajo los hombros.",
+        "Lleva una rodilla al pecho y cambia de pierna rápidamente.",
+        "Mantén la cadera baja y el abdomen firme."
+      ]
     },
     {
       "id": "dead_bug",
@@ -841,7 +1016,12 @@
       "reps": 10,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Baja brazo y pierna opuestos manteniendo la lumbar pegada."
+      "tip": "Baja brazo y pierna opuestos manteniendo la lumbar pegada.",
+      "pasos": [
+        "Acostado, brazos al techo y piernas dobladas a 90°.",
+        "Baja el brazo y la pierna opuestos hacia el suelo.",
+        "Vuelve y cambia de lado con la lumbar siempre pegada."
+      ]
     },
     {
       "id": "plancha_lateral",
@@ -865,7 +1045,12 @@
       "tiempo_seg": 25,
       "descanso_seg": 30,
       "duracion_set_seg": 25,
-      "tip": "Haz ambos lados. Cadera arriba, cuerpo en una linea."
+      "tip": "Haz ambos lados. Cadera arriba, cuerpo en una linea.",
+      "pasos": [
+        "De lado, apoya el antebrazo y los pies apilados.",
+        "Sube la cadera hasta formar una línea recta.",
+        "Mantén y luego repite del otro lado."
+      ]
     },
     {
       "id": "russian_twist",
@@ -887,7 +1072,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Torso inclinado atras, gira desde el tronco, no solo los brazos."
+      "tip": "Torso inclinado atras, gira desde el tronco, no solo los brazos.",
+      "pasos": [
+        "Sentado con torso inclinado atrás y mancuerna en las manos.",
+        "Gira el tronco llevando la mancuerna a un lado.",
+        "Gira al otro lado, moviendo el torso y no solo los brazos."
+      ]
     },
     {
       "id": "sentadilla",
@@ -911,7 +1101,12 @@
       "reps": 15,
       "descanso_seg": 45,
       "duracion_set_seg": 45,
-      "tip": "Rodillas siguen la linea de los pies, pecho arriba."
+      "tip": "Rodillas siguen la linea de los pies, pecho arriba.",
+      "pasos": [
+        "De pie, pies al ancho de los hombros.",
+        "Baja la cadera atrás y abajo con el pecho arriba y las rodillas siguiendo los pies.",
+        "Sube empujando el suelo."
+      ]
     },
     {
       "id": "sentadilla_goblet",
@@ -935,7 +1130,12 @@
       "reps": 12,
       "descanso_seg": 60,
       "duracion_set_seg": 45,
-      "tip": "Mancuerna pegada al pecho con ambas manos."
+      "tip": "Mancuerna pegada al pecho con ambas manos.",
+      "pasos": [
+        "Sostén la mancuerna pegada al pecho con ambas manos.",
+        "Baja en sentadilla con espalda recta.",
+        "Sube empujando el suelo."
+      ]
     },
     {
       "id": "zancada_alterna",
@@ -959,7 +1159,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 50,
-      "tip": "Rodilla trasera casi toca el suelo. Reps por pierna."
+      "tip": "Rodilla trasera casi toca el suelo. Reps por pierna.",
+      "pasos": [
+        "De pie, da un paso largo al frente.",
+        "Baja hasta que la rodilla trasera casi toque el suelo.",
+        "Empuja con la pierna delantera para volver y cambia de pierna."
+      ]
     },
     {
       "id": "sentadilla_bulgara",
@@ -982,7 +1187,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 50,
-      "tip": "Pie trasero sobre la silla, torso recto. Reps por pierna."
+      "tip": "Pie trasero sobre la silla, torso recto. Reps por pierna.",
+      "pasos": [
+        "Apoya el pie trasero sobre la silla y da un paso adelante con la otra pierna.",
+        "Baja con torso recto hasta que el muslo delantero quede paralelo.",
+        "Sube y repite; luego cambia de pierna."
+      ]
     },
     {
       "id": "sentadilla_pared",
@@ -1005,7 +1215,12 @@
       "tiempo_seg": 40,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Muslos paralelos al suelo, espalda pegada, respira."
+      "tip": "Muslos paralelos al suelo, espalda pegada, respira.",
+      "pasos": [
+        "Apoya la espalda en la pared y baja hasta que los muslos queden paralelos al suelo.",
+        "Rodillas sobre los tobillos, espalda pegada.",
+        "Mantén la posición respirando."
+      ]
     },
     {
       "id": "puente_gluteos",
@@ -1028,7 +1243,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Empuja con los talones y aprieta arriba 1 segundo."
+      "tip": "Empuja con los talones y aprieta arriba 1 segundo.",
+      "pasos": [
+        "Acostado, rodillas flexionadas y pies en el suelo.",
+        "Empuja con los talones y sube la cadera.",
+        "Aprieta los glúteos 1 segundo arriba y baja."
+      ]
     },
     {
       "id": "puente_una_pierna",
@@ -1051,7 +1271,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Cadera nivelada, sin girar. Reps por pierna."
+      "tip": "Cadera nivelada, sin girar. Reps por pierna.",
+      "pasos": [
+        "Acostado con una pierna estirada al aire y la otra apoyada.",
+        "Sube la cadera empujando con el talón apoyado.",
+        "Baja controlado sin girar la cadera. Luego cambia de pierna."
+      ]
     },
     {
       "id": "patada_gluteo",
@@ -1074,7 +1299,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Talon al techo, sin arquear la espalda. Reps por pierna."
+      "tip": "Talon al techo, sin arquear la espalda. Reps por pierna.",
+      "pasos": [
+        "En cuatro apoyos, espalda recta.",
+        "Lleva un talón hacia el techo con la rodilla doblada.",
+        "Aprieta el glúteo arriba, baja y cambia de pierna."
+      ]
     },
     {
       "id": "hip_thrust_silla",
@@ -1098,7 +1328,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Mancuerna sobre la cadera, mentón al pecho, aprieta fuerte arriba."
+      "tip": "Mancuerna sobre la cadera, mentón al pecho, aprieta fuerte arriba.",
+      "pasos": [
+        "Apoya la espalda alta en la silla con una mancuerna sobre la cadera.",
+        "Empuja la cadera hacia arriba con el mentón al pecho.",
+        "Aprieta fuerte los glúteos y baja controlado."
+      ]
     },
     {
       "id": "peso_muerto_rumano",
@@ -1122,7 +1357,12 @@
       "reps": 12,
       "descanso_seg": 60,
       "duracion_set_seg": 45,
-      "tip": "Cadera hacia atras, rodillas casi rectas, mancuerna pegada a las piernas."
+      "tip": "Cadera hacia atras, rodillas casi rectas, mancuerna pegada a las piernas.",
+      "pasos": [
+        "De pie con mancuernas frente a los muslos y rodillas casi rectas.",
+        "Lleva la cadera atrás bajando las mancuernas pegadas a las piernas.",
+        "Sube empujando la cadera al frente."
+      ]
     },
     {
       "id": "peso_muerto_una_pierna",
@@ -1146,7 +1386,12 @@
       "reps": 8,
       "descanso_seg": 45,
       "duracion_set_seg": 45,
-      "tip": "Cuerpo en T, apoya una mano en la pared si pierdes equilibrio. Reps por pierna."
+      "tip": "Cuerpo en T, apoya una mano en la pared si pierdes equilibrio. Reps por pierna.",
+      "pasos": [
+        "De pie sobre una pierna, apoya una mano en la pared si hace falta.",
+        "Inclina el torso llevando la otra pierna atrás hasta formar una T.",
+        "Vuelve a la posición inicial y cambia de pierna."
+      ]
     },
     {
       "id": "elevacion_talones",
@@ -1166,7 +1411,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Lento al bajar. Usa un escalon para mayor rango."
+      "tip": "Lento al bajar. Usa un escalon para mayor rango.",
+      "pasos": [
+        "De pie, pies al ancho de la cadera.",
+        "Sube en puntas lo más alto posible.",
+        "Baja lento."
+      ]
     },
     {
       "id": "elevacion_talones_una_pierna",
@@ -1186,7 +1436,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Si pierdes equilibrio apoya un dedo en una pared o mueble. Reps por pierna."
+      "tip": "Si pierdes equilibrio apoya un dedo en una pared o mueble. Reps por pierna.",
+      "pasos": [
+        "De pie sobre una pierna, con un dedo en la pared por equilibrio.",
+        "Sube en punta lo más alto posible.",
+        "Baja lento. Luego cambia de pierna."
+      ]
     },
     {
       "id": "curl_autoresistido",
@@ -1208,7 +1463,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 45,
-      "tip": "Una mano sube en curl mientras la otra presiona hacia abajo en la muneca. Lento, 3 seg al subir. Cambia de brazo."
+      "tip": "Una mano sube en curl mientras la otra presiona hacia abajo en la muneca. Lento, 3 seg al subir. Cambia de brazo.",
+      "pasos": [
+        "Con un brazo haz un curl mientras la otra mano presiona hacia abajo en la muñeca.",
+        "Sube en 3 segundos manteniendo la resistencia.",
+        "Baja lento y cambia de brazo."
+      ]
     },
     {
       "id": "biceps_isometrico_manos",
@@ -1230,7 +1490,12 @@
       "tiempo_seg": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 20,
-      "tip": "Codos a 90 grados, una palma sube y la otra baja empujando una contra otra. Cambia de lado en cada set."
+      "tip": "Codos a 90 grados, una palma sube y la otra baja empujando una contra otra. Cambia de lado en cada set.",
+      "pasos": [
+        "Codos a 90° con las manos entrelazadas frente al cuerpo.",
+        "Una palma empuja hacia arriba y la otra hacia abajo.",
+        "Mantén la tensión; cambia de lado en cada serie."
+      ]
     },
     {
       "id": "curl_toalla_pie",
@@ -1253,7 +1518,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Pisa el centro de la toalla y tira de los extremos como en un curl, empujando con la pierna para dar resistencia."
+      "tip": "Pisa el centro de la toalla y tira de los extremos como en un curl, empujando con la pierna para dar resistencia.",
+      "pasos": [
+        "Pisa el centro de la toalla y sujeta los extremos.",
+        "Haz un curl mientras la pierna empuja hacia abajo dando resistencia.",
+        "Baja lento. Cambia de pierna a mitad de la serie."
+      ]
     },
     {
       "id": "flexion_muneca_suelo",
@@ -1273,7 +1543,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "De rodillas, palmas en el suelo con dedos hacia las rodillas, balancea el peso hacia atras suave. Tambien con dorso de la mano."
+      "tip": "De rodillas, palmas en el suelo con dedos hacia las rodillas, balancea el peso hacia atras suave. Tambien con dorso de la mano.",
+      "pasos": [
+        "De rodillas, palmas en el suelo con dedos hacia las rodillas.",
+        "Balancea el peso hacia atrás con suavidad.",
+        "Vuelve. Repite también con el dorso de la mano."
+      ]
     },
     {
       "id": "curl_muneca_autoresistido",
@@ -1293,7 +1568,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "Una mano dobla la muneca mientras la otra empuja en contra. Haz palma arriba y palma abajo."
+      "tip": "Una mano dobla la muneca mientras la otra empuja en contra. Haz palma arriba y palma abajo.",
+      "pasos": [
+        "Con una mano dobla la muñeca mientras la otra empuja en contra.",
+        "Hazlo lento, con palma arriba y luego palma abajo.",
+        "Repite con el otro brazo."
+      ]
     },
     {
       "id": "retorcer_toalla",
@@ -1315,7 +1595,12 @@
       "reps": 10,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "Retuerce la toalla como escurriendola, a cada lado. Muy buen trabajo de antebrazo y agarre."
+      "tip": "Retuerce la toalla como escurriendola, a cada lado. Muy buen trabajo de antebrazo y agarre.",
+      "pasos": [
+        "Sujeta la toalla con ambas manos frente al cuerpo.",
+        "Retuércela como si la escurrieras, con fuerza.",
+        "Cambia el sentido del giro a mitad de la serie."
+      ]
     },
     {
       "id": "shoulder_taps",
@@ -1338,7 +1623,12 @@
       "reps": 16,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Plancha alta, toca el hombro contrario sin girar la cadera. Pies separados para mas estabilidad."
+      "tip": "Plancha alta, toca el hombro contrario sin girar la cadera. Pies separados para mas estabilidad.",
+      "pasos": [
+        "Plancha alta con pies algo separados.",
+        "Toca el hombro contrario con una mano sin girar la cadera.",
+        "Alterna lado con control."
+      ]
     },
     {
       "id": "bear_crawl",
@@ -1362,7 +1652,12 @@
       "tiempo_seg": 30,
       "descanso_seg": 45,
       "duracion_set_seg": 30,
-      "tip": "Rodillas a un dedo del suelo, avanza y retrocede con pasos cortos. Cuida el ruido."
+      "tip": "Rodillas a un dedo del suelo, avanza y retrocede con pasos cortos. Cuida el ruido.",
+      "pasos": [
+        "Apoya manos y pies con las rodillas a un dedo del suelo.",
+        "Avanza con pasos cortos de mano y pie contrarios.",
+        "Retrocede de la misma forma, con la espalda plana."
+      ]
     },
     {
       "id": "pike_elevado",
@@ -1385,7 +1680,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 40,
-      "tip": "Pies sobre la silla, cadera alta. Es una progresion fuerte de hombros sin pesas."
+      "tip": "Pies sobre la silla, cadera alta. Es una progresion fuerte de hombros sin pesas.",
+      "pasos": [
+        "Pies sobre la silla y manos en el suelo, cadera alta.",
+        "Dobla los codos bajando la cabeza entre las manos.",
+        "Empuja de vuelta hasta estirar los brazos."
+      ]
     },
     {
       "id": "elevacion_lateral_pared",
@@ -1407,7 +1707,12 @@
       "tiempo_seg": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 20,
-      "tip": "De lado a la pared, empuja el dorso del brazo contra ella como si subieras el brazo. Haz ambos lados."
+      "tip": "De lado a la pared, empuja el dorso del brazo contra ella como si subieras el brazo. Haz ambos lados.",
+      "pasos": [
+        "Párate de lado a la pared con el dorso del brazo contra ella.",
+        "Empuja el brazo contra la pared como si lo subieras.",
+        "Mantén la presión y repite del otro lado."
+      ]
     },
     {
       "id": "jalon_suelo",
@@ -1431,7 +1736,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Brazos en Y, tira los codos hacia las costillas apretando omoplatos, como una dominada en el aire."
+      "tip": "Brazos en Y, tira los codos hacia las costillas apretando omoplatos, como una dominada en el aire.",
+      "pasos": [
+        "Boca abajo con brazos estirados en Y.",
+        "Tira los codos hacia las costillas juntando las escápulas.",
+        "Estira los brazos de nuevo lento."
+      ]
     },
     {
       "id": "nadador",
@@ -1455,7 +1765,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Boca abajo, alterna brazo y pierna contraria elevados. Movimiento corto y controlado."
+      "tip": "Boca abajo, alterna brazo y pierna contraria elevados. Movimiento corto y controlado.",
+      "pasos": [
+        "Boca abajo con brazos estirados al frente.",
+        "Levanta un brazo y la pierna contraria.",
+        "Alterna con movimientos cortos y controlados."
+      ]
     },
     {
       "id": "remo_invertido_mesa",
@@ -1479,7 +1794,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 40,
-      "tip": "Acostado bajo la mesa, agarra el borde y sube el pecho. Verifica que la mesa sea muy estable."
+      "tip": "Acostado bajo la mesa, agarra el borde y sube el pecho. Verifica que la mesa sea muy estable.",
+      "pasos": [
+        "Acuéstate bajo una mesa muy estable y agarra el borde.",
+        "Mantén el cuerpo recto y sube el pecho hacia la mesa.",
+        "Baja controlado."
+      ]
     },
     {
       "id": "flexion_cerrada",
@@ -1502,7 +1822,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 35,
-      "tip": "Manos bajo los hombros y codos rozando las costillas. Menos pecho, mas triceps."
+      "tip": "Manos bajo los hombros y codos rozando las costillas. Menos pecho, mas triceps.",
+      "pasos": [
+        "Manos bajo los hombros, codos rozando las costillas.",
+        "Baja el pecho hasta casi tocar el suelo.",
+        "Empuja hasta estirar los brazos."
+      ]
     },
     {
       "id": "extension_triceps_plancha",
@@ -1525,7 +1850,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 35,
-      "tip": "Desde plancha en antebrazos, empuja y estira los brazos hasta plancha alta y vuelve. Rodillas apoyadas si cuesta."
+      "tip": "Desde plancha en antebrazos, empuja y estira los brazos hasta plancha alta y vuelve. Rodillas apoyadas si cuesta.",
+      "pasos": [
+        "Desde plancha en antebrazos, apoya las manos en el suelo.",
+        "Empuja y estira los brazos hasta plancha alta.",
+        "Vuelve a los antebrazos. Con rodillas apoyadas si cuesta."
+      ]
     },
     {
       "id": "extension_triceps_pared",
@@ -1547,7 +1877,12 @@
       "reps": 12,
       "descanso_seg": 45,
       "duracion_set_seg": 35,
-      "tip": "Antebrazos en la pared, camina los pies atras e inclinate, luego extiende los codos. Mas lejos, mas dificil."
+      "tip": "Antebrazos en la pared, camina los pies atras e inclinate, luego extiende los codos. Mas lejos, mas dificil.",
+      "pasos": [
+        "Antebrazos apoyados en la pared, pies atrás e inclinado.",
+        "Estira los codos empujando el cuerpo hacia atrás.",
+        "Vuelve doblando los codos. Mientras más lejos los pies, más difícil."
+      ]
     },
     {
       "id": "elevacion_talones_pausa",
@@ -1567,7 +1902,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 50,
-      "tip": "Sube, pausa 3 segundos arriba y baja lento. La pausa sustituye al peso."
+      "tip": "Sube, pausa 3 segundos arriba y baja lento. La pausa sustituye al peso.",
+      "pasos": [
+        "De pie, pies al ancho de la cadera.",
+        "Sube en puntas y pausa 3 segundos arriba.",
+        "Baja lento."
+      ]
     },
     {
       "id": "caminata_puntas",
@@ -1589,7 +1929,12 @@
       "tiempo_seg": 30,
       "descanso_seg": 30,
       "duracion_set_seg": 30,
-      "tip": "Camina en puntas lo mas alto posible, pasos cortos."
+      "tip": "Camina en puntas lo mas alto posible, pasos cortos.",
+      "pasos": [
+        "De pie, sube en puntas lo más alto que puedas.",
+        "Camina con pasos cortos manteniéndote arriba.",
+        "Mantén el abdomen firme y la mirada al frente."
+      ]
     },
     {
       "id": "pogo_saltos",
@@ -1611,7 +1956,12 @@
       "tiempo_seg": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 20,
-      "tip": "Saltos cortos solo con tobillos, rodillas casi rectas. Hace ruido, evitalo si hay vecinos abajo."
+      "tip": "Saltos cortos solo con tobillos, rodillas casi rectas. Hace ruido, evitalo si hay vecinos abajo.",
+      "pasos": [
+        "De pie con rodillas casi rectas.",
+        "Salta con pequeños impulsos solo de tobillos.",
+        "Aterriza suave y repite sin parar."
+      ]
     },
     {
       "id": "elevacion_talones_sumo",
@@ -1634,7 +1984,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Piernas abiertas y puntas hacia afuera, sube en puntas sin estirar las rodillas."
+      "tip": "Piernas abiertas y puntas hacia afuera, sube en puntas sin estirar las rodillas.",
+      "pasos": [
+        "Piernas abiertas con las puntas hacia afuera, rodillas apenas dobladas.",
+        "Sube en puntas sin estirar las rodillas.",
+        "Baja lento."
+      ]
     },
     {
       "id": "flexion_escapular",
@@ -1657,7 +2012,12 @@
       "reps": 12,
       "descanso_seg": 30,
       "duracion_set_seg": 35,
-      "tip": "Plancha alta con brazos rectos, junta y separa las omoplatos sin doblar los codos."
+      "tip": "Plancha alta con brazos rectos, junta y separa las omoplatos sin doblar los codos.",
+      "pasos": [
+        "Plancha alta con brazos rectos.",
+        "Junta las omóplatos hundiendo el pecho sin doblar los codos.",
+        "Sepáralas empujando el suelo."
+      ]
     },
     {
       "id": "puente_isquios",
@@ -1680,7 +2040,12 @@
       "reps": 15,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Talones lejos de los gluteos, empuja con los talones y aprieta la parte trasera del muslo."
+      "tip": "Talones lejos de los gluteos, empuja con los talones y aprieta la parte trasera del muslo.",
+      "pasos": [
+        "Acostado, talones lejos de los glúteos y rodillas poco flexionadas.",
+        "Empuja con los talones y sube la cadera.",
+        "Aprieta atrás del muslo y baja lento."
+      ]
     },
     {
       "id": "toques_talon",
@@ -1702,7 +2067,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 40,
-      "tip": "Acostado con rodillas flexionadas, flexiona el costado para tocar cada talon."
+      "tip": "Acostado con rodillas flexionadas, flexiona el costado para tocar cada talon.",
+      "pasos": [
+        "Acostado con rodillas flexionadas y brazos a los lados.",
+        "Flexiona el costado para tocar el talón de ese lado.",
+        "Alterna lados con control."
+      ]
     },
     {
       "id": "giro_ruso_sin_peso",
@@ -1724,7 +2094,12 @@
       "reps": 20,
       "descanso_seg": 30,
       "duracion_set_seg": 45,
-      "tip": "Torso inclinado atras y pies elevados o apoyados, gira desde el tronco."
+      "tip": "Torso inclinado atras y pies elevados o apoyados, gira desde el tronco.",
+      "pasos": [
+        "Sentado con torso inclinado atrás y pies elevados o apoyados.",
+        "Gira el tronco llevando las manos a un lado.",
+        "Gira al otro lado."
+      ]
     },
     {
       "id": "flexion_pausa",
@@ -1747,7 +2122,12 @@
       "reps": 8,
       "descanso_seg": 60,
       "duracion_set_seg": 50,
-      "tip": "Baja lento, pausa 2 segundos con el pecho cerca del suelo y sube explosivo."
+      "tip": "Baja lento, pausa 2 segundos con el pecho cerca del suelo y sube explosivo.",
+      "pasos": [
+        "Posición de flexión estándar.",
+        "Baja lento y pausa 2 segundos con el pecho cerca del suelo.",
+        "Sube con fuerza."
+      ]
     },
     {
       "id": "flexion_arquero",
@@ -1771,7 +2151,12 @@
       "reps": 6,
       "descanso_seg": 60,
       "duracion_set_seg": 45,
-      "tip": "Manos muy abiertas, baja hacia un lado con el otro brazo estirado. Reps por lado."
+      "tip": "Manos muy abiertas, baja hacia un lado con el otro brazo estirado. Reps por lado.",
+      "pasos": [
+        "Manos muy abiertas, más que los hombros.",
+        "Baja hacia un lado con ese brazo doblado y el otro estirado.",
+        "Sube y repite hacia el otro lado."
+      ]
     },
     {
       "id": "sentadilla_pausa",
@@ -1794,7 +2179,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 50,
-      "tip": "Pausa 3 segundos abajo y sube sin rebote. Mas tension sin necesitar peso."
+      "tip": "Pausa 3 segundos abajo y sube sin rebote. Mas tension sin necesitar peso.",
+      "pasos": [
+        "De pie, pies al ancho de los hombros.",
+        "Baja en sentadilla y pausa 3 segundos abajo.",
+        "Sube sin rebote."
+      ]
     },
     {
       "id": "sentadilla_salto",
@@ -1817,7 +2207,12 @@
       "reps": 10,
       "descanso_seg": 45,
       "duracion_set_seg": 40,
-      "tip": "Aterriza suave. Hace ruido, evitala si hay vecinos abajo."
+      "tip": "Aterriza suave. Hace ruido, evitala si hay vecinos abajo.",
+      "pasos": [
+        "Baja en sentadilla con el pecho arriba.",
+        "Salta explosivo hacia arriba.",
+        "Aterriza suave y baja directo a la siguiente."
+      ]
     }
   ]
 }
