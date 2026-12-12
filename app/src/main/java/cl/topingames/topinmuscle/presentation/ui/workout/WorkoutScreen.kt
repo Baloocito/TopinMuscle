@@ -5,6 +5,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import cl.topingames.topinmuscle.presentation.navigation.Screen
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -122,15 +124,20 @@ fun WorkoutScreen(
 
                     // Current exercise
                     if (currentExercise != null) {
-                        key(currentExercise.exercise.id) {
-                            ExerciseCard(
-                                exercise = currentExercise,
-                                exerciseIndex = workout.currentExerciseIndex,
-                                onCompleteSet = viewModel::completeSet,
-                            )
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth()
+                                .verticalScroll(rememberScrollState()),
+                        ) {
+                            key(currentExercise.exercise.id) {
+                                ExerciseCard(
+                                    exercise = currentExercise,
+                                    exerciseIndex = workout.currentExerciseIndex,
+                                    onCompleteSet = viewModel::completeSet,
+                                )
+                            }
                         }
-
-                        Spacer(Modifier.weight(1f))
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -219,6 +226,22 @@ fun ExerciseCard(
 
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
             var showSteps by remember(exercise.exercise.id) { mutableStateOf(false) }
+            var showVideoInfo by remember(exercise.exercise.id) { mutableStateOf(false) }
+            if (showVideoInfo) {
+                AlertDialog(
+                    onDismissRequest = { showVideoInfo = false },
+                    title = { Text("Abrir YouTube") },
+                    text = { Text("Se abrirá YouTube con una búsqueda de \"${exercise.exercise.name}\". Necesitas conexión a internet.") },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            showVideoInfo = false
+                            val q = java.net.URLEncoder.encode("como hacer ${exercise.exercise.name} ejercicio", "UTF-8")
+                            uriHandler.openUri("https://www.youtube.com/results?search_query=$q")
+                        }) { Text("Abrir") }
+                    },
+                    dismissButton = { TextButton(onClick = { showVideoInfo = false }) { Text("Cancelar") } },
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (exercise.exercise.steps.isNotEmpty()) {
                     TextButton(onClick = { showSteps = !showSteps }, contentPadding = PaddingValues(0.dp)) {
@@ -226,10 +249,7 @@ fun ExerciseCard(
                     }
                 }
                 TextButton(
-                    onClick = {
-                        val q = java.net.URLEncoder.encode("como hacer ${exercise.exercise.name} ejercicio", "UTF-8")
-                        uriHandler.openUri("https://www.youtube.com/results?search_query=$q")
-                    },
+                    onClick = { showVideoInfo = true },
                     contentPadding = PaddingValues(0.dp),
                 ) { Text("▶ Ver video") }
             }
