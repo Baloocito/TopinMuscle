@@ -23,6 +23,8 @@ class WorkoutSessionRepository @Inject constructor(
     suspend fun saveSession(session: WorkoutSession) =
         sessionDao.insertSession(session.toEntity())
 
+    suspend fun deleteSession(id: String) = sessionDao.deleteById(id)
+
     fun getTotalWorkouts(): Flow<Int> = sessionDao.getTotalWorkouts()
     fun getTotalVolume(): Flow<Float?> = sessionDao.getTotalVolume()
     fun getTotalMinutes(): Flow<Int?> = sessionDao.getTotalMinutes()

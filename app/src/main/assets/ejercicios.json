@@ -61,7 +61,8 @@
         "Manos bajo los hombros, cuerpo recto de cabeza a talones.",
         "Baja el pecho hasta casi tocar el suelo con los codos a 45°.",
         "Empuja el suelo hasta estirar los brazos sin hundir la cadera."
-      ]
+      ],
+      "progresion": "flexion_declinada"
     },
     {
       "id": "flexion_rodillas",
@@ -89,7 +90,8 @@
         "Apoya las rodillas en el mat y manos bajo los hombros.",
         "Baja el pecho manteniendo recta la línea de rodillas a cabeza.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_estandar"
     },
     {
       "id": "flexion_inclinada",
@@ -117,7 +119,8 @@
         "Apoya las manos en el borde de la silla (afírmala contra la pared).",
         "Cuerpo recto, baja el pecho hacia la silla.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_estandar"
     },
     {
       "id": "flexion_declinada",
@@ -146,7 +149,8 @@
         "Pies sobre la silla y manos en el suelo, algo más abiertas que los hombros.",
         "Baja el pecho sin dejar caer la cadera.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_arquero"
     },
     {
       "id": "press_suelo_mancuerna",
@@ -258,7 +262,8 @@
         "Forma una V invertida: cadera alta, manos y pies en el suelo.",
         "Dobla los codos y baja la cabeza entre los brazos.",
         "Empuja de vuelta a la V."
-      ]
+      ],
+      "progresion": "pike_elevado"
     },
     {
       "id": "press_militar_mancuerna",
@@ -396,7 +401,8 @@
         "Junta las manos bajo el pecho formando un diamante con índices y pulgares.",
         "Baja el pecho hacia las manos con codos cerca del cuerpo.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_arquero"
     },
     {
       "id": "fondos_silla",
@@ -424,7 +430,8 @@
         "Manos en el borde de la silla, caderas al frente, piernas estiradas o dobladas.",
         "Baja doblando los codos hasta unos 90°, espalda cerca de la silla.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_diamante"
     },
     {
       "id": "extension_triceps_sobre_cabeza",
@@ -581,7 +588,8 @@
         "Pisa la banda con ambos pies y sujeta los extremos.",
         "Sube doblando los codos, pegados al cuerpo.",
         "Baja lento manteniendo tensión."
-      ]
+      ],
+      "progresion": "curl_biceps"
     },
     {
       "id": "pinzas_antebrazo",
@@ -663,7 +671,8 @@
         "Sentado con piernas estiradas y la banda en los pies.",
         "Tira de los extremos hacia el abdomen juntando las escápulas.",
         "Vuelve lento sin encorvar la espalda."
-      ]
+      ],
+      "progresion": "remo_un_brazo"
     },
     {
       "id": "pullover_mancuerna",
@@ -748,7 +757,8 @@
         "Acostado boca abajo con brazos estirados al frente.",
         "Sube brazos y piernas a la vez.",
         "Pausa 1 segundo arriba y baja lento."
-      ]
+      ],
+      "progresion": "nadador"
     },
     {
       "id": "encogimientos_mancuerna",
@@ -832,7 +842,8 @@
         "En cuatro apoyos, manos bajo hombros y rodillas bajo caderas.",
         "Estira un brazo y la pierna contraria hasta quedar en línea.",
         "Vuelve y cambia de lado sin girar la cadera."
-      ]
+      ],
+      "progresion": "nadador"
     },
     {
       "id": "buenos_dias",
@@ -860,7 +871,8 @@
         "De pie con manos en la nuca y rodillas apenas flexionadas.",
         "Lleva la cadera atrás e inclina el torso con espalda recta.",
         "Sube empujando la cadera al frente."
-      ]
+      ],
+      "progresion": "peso_muerto_una_pierna"
     },
     {
       "id": "plancha",
@@ -888,7 +900,8 @@
         "Apoya antebrazos y puntas de los pies, codos bajo los hombros.",
         "Cuerpo recto, glúteos y abdomen apretados.",
         "Mantén la posición respirando, sin dejar caer la cadera."
-      ]
+      ],
+      "progresion": "shoulder_taps"
     },
     {
       "id": "crunch",
@@ -913,7 +926,8 @@
         "Acostado, rodillas flexionadas y manos junto a la cabeza.",
         "Sube solo los omóplatos contrayendo el abdomen.",
         "Baja lento sin tirar del cuello."
-      ]
+      ],
+      "progresion": "bicicleta_abdominal"
     },
     {
       "id": "elevacion_piernas",
@@ -966,7 +980,8 @@
         "Acostado, manos tras la cabeza y piernas en el aire.",
         "Lleva un codo hacia la rodilla contraria mientras estiras la otra pierna.",
         "Alterna a ritmo controlado."
-      ]
+      ],
+      "progresion": "elevacion_piernas"
     },
     {
       "id": "mountain_climbers",
@@ -1021,7 +1036,8 @@
         "Acostado, brazos al techo y piernas dobladas a 90°.",
         "Baja el brazo y la pierna opuestos hacia el suelo.",
         "Vuelve y cambia de lado con la lumbar siempre pegada."
-      ]
+      ],
+      "progresion": "elevacion_piernas"
     },
     {
       "id": "plancha_lateral",
@@ -1050,7 +1066,8 @@
         "De lado, apoya el antebrazo y los pies apilados.",
         "Sube la cadera hasta formar una línea recta.",
         "Mantén y luego repite del otro lado."
-      ]
+      ],
+      "progresion": "shoulder_taps"
     },
     {
       "id": "russian_twist",
@@ -1106,7 +1123,8 @@
         "De pie, pies al ancho de los hombros.",
         "Baja la cadera atrás y abajo con el pecho arriba y las rodillas siguiendo los pies.",
         "Sube empujando el suelo."
-      ]
+      ],
+      "progresion": "sentadilla_pausa"
     },
     {
       "id": "sentadilla_goblet",
@@ -1164,7 +1182,8 @@
         "De pie, da un paso largo al frente.",
         "Baja hasta que la rodilla trasera casi toque el suelo.",
         "Empuja con la pierna delantera para volver y cambia de pierna."
-      ]
+      ],
+      "progresion": "sentadilla_bulgara"
     },
     {
       "id": "sentadilla_bulgara",
@@ -1248,7 +1267,8 @@
         "Acostado, rodillas flexionadas y pies en el suelo.",
         "Empuja con los talones y sube la cadera.",
         "Aprieta los glúteos 1 segundo arriba y baja."
-      ]
+      ],
+      "progresion": "puente_una_pierna"
     },
     {
       "id": "puente_una_pierna",
@@ -1416,7 +1436,8 @@
         "De pie, pies al ancho de la cadera.",
         "Sube en puntas lo más alto posible.",
         "Baja lento."
-      ]
+      ],
+      "progresion": "elevacion_talones_pausa"
     },
     {
       "id": "elevacion_talones_una_pierna",
@@ -1827,7 +1848,8 @@
         "Manos bajo los hombros, codos rozando las costillas.",
         "Baja el pecho hasta casi tocar el suelo.",
         "Empuja hasta estirar los brazos."
-      ]
+      ],
+      "progresion": "flexion_diamante"
     },
     {
       "id": "extension_triceps_plancha",
@@ -1907,7 +1929,8 @@
         "De pie, pies al ancho de la cadera.",
         "Sube en puntas y pausa 3 segundos arriba.",
         "Baja lento."
-      ]
+      ],
+      "progresion": "elevacion_talones_una_pierna"
     },
     {
       "id": "caminata_puntas",
@@ -1989,7 +2012,8 @@
         "Piernas abiertas con las puntas hacia afuera, rodillas apenas dobladas.",
         "Sube en puntas sin estirar las rodillas.",
         "Baja lento."
-      ]
+      ],
+      "progresion": "elevacion_talones_una_pierna"
     },
     {
       "id": "flexion_escapular",
@@ -2045,7 +2069,8 @@
         "Acostado, talones lejos de los glúteos y rodillas poco flexionadas.",
         "Empuja con los talones y sube la cadera.",
         "Aprieta atrás del muslo y baja lento."
-      ]
+      ],
+      "progresion": "puente_una_pierna"
     },
     {
       "id": "toques_talon",
@@ -2099,7 +2124,8 @@
         "Sentado con torso inclinado atrás y pies elevados o apoyados.",
         "Gira el tronco llevando las manos a un lado.",
         "Gira al otro lado."
-      ]
+      ],
+      "progresion": "russian_twist"
     },
     {
       "id": "flexion_pausa",
@@ -2127,7 +2153,8 @@
         "Posición de flexión estándar.",
         "Baja lento y pausa 2 segundos con el pecho cerca del suelo.",
         "Sube con fuerza."
-      ]
+      ],
+      "progresion": "flexion_arquero"
     },
     {
       "id": "flexion_arquero",
@@ -2184,7 +2211,8 @@
         "De pie, pies al ancho de los hombros.",
         "Baja en sentadilla y pausa 3 segundos abajo.",
         "Sube sin rebote."
-      ]
+      ],
+      "progresion": "sentadilla_bulgara"
     },
     {
       "id": "sentadilla_salto",
@@ -2212,7 +2240,8 @@
         "Baja en sentadilla con el pecho arriba.",
         "Salta explosivo hacia arriba.",
         "Aterriza suave y baja directo a la siguiente."
-      ]
+      ],
+      "progresion": "sentadilla_bulgara"
     }
   ]
 }

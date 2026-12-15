@@ -54,7 +54,7 @@ enum class WorkoutGoal { STRENGTH, HYPERTROPHY, ENDURANCE, MOBILITY }
 
 enum class DifficultyLevel { BEGINNER, INTERMEDIATE, ADVANCED }
 
-enum class SetType { NORMAL, WARMUP, DROPSET, FAILURE }
+enum class SetType { NORMAL, WARMUP, DROPSET, FAILURE, TABATA }
 
 // ─── Exercise ────────────────────────────────────────────────────────────────
 
@@ -78,9 +78,16 @@ data class Exercise(
     val setDurationSeconds: Int = 40,   // tiempo estimado de ejecución de un set
     val techniqueNotes: String = "",
     val steps: List<String> = emptyList(),
+    val harderVariantId: String? = null, // siguiente ejercicio más difícil de la misma familia
     val animationKey: String = id,      // clave del avatar (Phase 2)
 ) {
     val muscleGroups: List<MuscleGroup> get() = primaryMuscles + secondaryMuscles
+
+    /** Se registra en kg (mancuernas o barra). */
+    val usesWeight: Boolean get() = !isTimed && equipment.any { it == Equipment.DUMBBELLS || it == Equipment.BARBELL }
+
+    /** Se registra como nivel suave/media/fuerte (bandas o pinzas). */
+    val usesBand: Boolean get() = !isTimed && !usesWeight && equipment.any { it == Equipment.RESISTANCE_BAND || it == Equipment.GRIPPERS }
 }
 
 // ─── Routine / Split ─────────────────────────────────────────────────────────

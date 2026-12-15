@@ -40,7 +40,8 @@ fun WorkoutScreen(
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
-    var tabata by rememberSaveable { mutableStateOf(false) }
+    val tabata by viewModel.tabataEnabled.collectAsStateWithLifecycle()
+    var autoRun by rememberSaveable { mutableStateOf(false) }
 
     var confirmExit by remember { mutableStateOf(false) }
     BackHandler(enabled = state.activeWorkout != null && !state.isFinished) { confirmExit = true }
@@ -145,10 +146,20 @@ fun WorkoutScreen(
                                 ExerciseCard(
                                     exercise = currentExercise,
                                     exerciseIndex = workout.currentExerciseIndex,
+                                    hint = state.hints[currentExercise.exercise.id],
                                     onCompleteSet = { e, i, r, w -> viewModel.completeSet(e, i, r, w) },
-                                    onTabataSet = { e, i, secs -> viewModel.completeSet(e, i, secs, 0f, startRest = false) },
+                                    onTabataSet = { e, i, secs ->
+                                        viewModel.completeSet(e, i, secs, 0f, startRest = false, type = cl.topingames.topinmuscle.domain.model.SetType.TABATA)
+                                    },
                                     tabata = tabata,
-                                    onToggleTabata = { tabata = !tabata },
+                                    onToggleTabata = {
+                                        autoRun = false
+                                        viewModel.setTabata(!tabata)
+                                    },
+                                    autoRun = autoRun,
+                                    onAutoRunChange = { autoRun = it },
+                                    nextExerciseName = workout.exercises.getOrNull(workout.currentExerciseIndex + 1)?.exercise?.name,
+                                    onExerciseFinished = viewModel::nextExercise,
                                 )
                             }
                         }
@@ -217,10 +228,15 @@ fun RestTimerCard(secondsRemaining: Int, onSkip: () -> Unit) {
 fun ExerciseCard(
     exercise: ActiveExercise,
     exerciseIndex: Int,
+    hint: ExerciseHint?,
     onCompleteSet: (Int, Int, Int, Float) -> Unit,
     onTabataSet: (Int, Int, Int) -> Unit,
     tabata: Boolean,
     onToggleTabata: () -> Unit,
+    autoRun: Boolean,
+    onAutoRunChange: (Boolean) -> Unit,
+    nextExerciseName: String?,
+    onExerciseFinished: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -241,6 +257,21 @@ fun ExerciseCard(
                 )
             }
 
+            if (hint != null) {
+                Text(
+                    "📈 Última vez: ${hint.last}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (hint.suggestion != null) {
+                    Text(
+                        "🎯 ${hint.suggestion}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+            }
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
             var showSteps by remember(exercise.exercise.id) { mutableStateOf(false) }
             var showVideoInfo by remember(exercise.exercise.id) { mutableStateOf(false) }
@@ -299,7 +330,7 @@ fun ExerciseCard(
             )
 
             if (tabata) {
-                TabataPanel(exercise, exerciseIndex, onTabataSet)
+                TabataPanel(exercise, exerciseIndex, onTabataSet, autoRun, onAutoRunChange, nextExerciseName, onExerciseFinished)
             } else
             // Sets
             exercise.sets.forEachIndexed { setIdx, set ->
@@ -307,14 +338,8 @@ fun ExerciseCard(
                     set = set,
                     targetReps = exercise.targetReps,
                     isTimed = exercise.exercise.isTimed,
-                    usesWeight = !exercise.exercise.isTimed && exercise.exercise.equipment.any {
-                        it == cl.topingames.topinmuscle.domain.model.Equipment.DUMBBELLS ||
-                            it == cl.topingames.topinmuscle.domain.model.Equipment.BARBELL
-                    },
-                    usesBand = !exercise.exercise.isTimed && exercise.exercise.equipment.any {
-                        it == cl.topingames.topinmuscle.domain.model.Equipment.RESISTANCE_BAND ||
-                            it == cl.topingames.topinmuscle.domain.model.Equipment.GRIPPERS
-                    },
+                    usesWeight = exercise.exercise.usesWeight,
+                    usesBand = exercise.exercise.usesBand,
                     onComplete = { reps, weight ->
                         onCompleteSet(exerciseIndex, setIdx, reps, weight)
                     },
@@ -441,14 +466,21 @@ private fun TabataPanel(
     exercise: ActiveExercise,
     exerciseIndex: Int,
     onSetDone: (Int, Int, Int) -> Unit,
+    autoRun: Boolean,
+    onAutoRunChange: (Boolean) -> Unit,
+    nextExerciseName: String?,
+    onExerciseFinished: () -> Unit,
 ) {
     var workSecs by rememberSaveable { mutableStateOf(30) }
-    var phase by remember { mutableStateOf(if (exercise.sets.all { it.completed }) TabataPhase.DONE else TabataPhase.IDLE) }
+    var restSecs by rememberSaveable { mutableStateOf(listOf(15, 30, 45, 60, 90).minByOrNull { kotlin.math.abs(it - exercise.restSeconds) } ?: 45) }
+    val allDone = exercise.sets.all { it.completed }
+    var phase by remember { mutableStateOf(if (allDone) TabataPhase.DONE else TabataPhase.IDLE) }
     var remaining by remember { mutableStateOf(0) }
     var currentSet by remember { mutableStateOf(exercise.sets.indexOfFirst { !it.completed }.coerceAtLeast(0)) }
-    var running by remember { mutableStateOf(false) }
-    var restSecs by rememberSaveable { mutableStateOf(listOf(15, 30, 45, 60, 90).minByOrNull { kotlin.math.abs(it - exercise.restSeconds) } ?: 45) }
+    val startedByAuto = remember { autoRun && !allDone }
+    var running by remember { mutableStateOf(startedByAuto) }
     val doneCb by rememberUpdatedState(onSetDone)
+    val finishedCb by rememberUpdatedState(onExerciseFinished)
 
     val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 100) }
     DisposableEffect(Unit) { onDispose { tone.release() } }
@@ -465,7 +497,7 @@ private fun TabataPanel(
                 remaining--
             }
         }
-        countdown(TabataPhase.READY, 5)
+        countdown(TabataPhase.READY, if (startedByAuto) 3 else 5)
         while (currentSet < total) {
             tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 400)
             countdown(TabataPhase.WORK, workSecs)
@@ -475,8 +507,11 @@ private fun TabataPanel(
             if (currentSet < total) countdown(TabataPhase.REST, restSecs)
         }
         tone.startTone(ToneGenerator.TONE_CDMA_ABBR_ALERT, 1000)
+        if (nextExerciseName != null) countdown(TabataPhase.REST, restSecs)
         phase = TabataPhase.DONE
         running = false
+        onAutoRunChange(nextExerciseName != null)
+        finishedCb()   // pasa solo al siguiente (o termina el entreno)
     }
 
     val color = when (phase) {
@@ -484,6 +519,8 @@ private fun TabataPanel(
         TabataPhase.REST -> MaterialTheme.colorScheme.tertiary
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
+    val resting = phase == TabataPhase.REST
+    val afterLastSet = resting && currentSet >= exercise.sets.size
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -494,8 +531,10 @@ private fun TabataPanel(
                 TabataPhase.IDLE -> "Serie ${currentSet + 1} de ${exercise.sets.size}"
                 TabataPhase.READY -> "¡PREPÁRATE!"
                 TabataPhase.WORK -> "¡TRABAJA! · serie ${currentSet + 1} de ${exercise.sets.size}"
-                TabataPhase.REST -> "DESCANSA · sigue la serie ${currentSet + 1}"
-                TabataPhase.DONE -> "¡Ejercicio listo! Pasa al siguiente"
+                TabataPhase.REST ->
+                    if (afterLastSet) "DESCANSA · sigue: ${nextExerciseName ?: ""}"
+                    else "DESCANSA · sigue la serie ${currentSet + 1}"
+                TabataPhase.DONE -> "¡Ejercicio listo!"
             },
             style = MaterialTheme.typography.titleMedium,
             color = color,
@@ -515,7 +554,7 @@ private fun TabataPanel(
                 )
             }
             Text(
-                "Toca los tiempos para cambiarlos. Haz todas las repeticiones que puedas; suena un pitido en los últimos 3 segundos.",
+                "Toca los tiempos para cambiarlos. Haz todas las repeticiones que puedas; suena un pitido en los últimos 3 segundos. Al terminar pasa solo al siguiente ejercicio.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -523,7 +562,14 @@ private fun TabataPanel(
         if (phase != TabataPhase.DONE) {
             Button(
                 onClick = {
-                    if (running) { running = false; phase = TabataPhase.IDLE } else running = true
+                    if (running) {
+                        running = false
+                        phase = TabataPhase.IDLE
+                        onAutoRunChange(false)
+                    } else {
+                        onAutoRunChange(true)
+                        running = true
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) { Text(if (running) "Detener" else if (currentSet > 0) "Continuar" else "Empezar") }

@@ -22,6 +22,7 @@ class ProfileRepository @Inject constructor(
         val WEIGHT = floatPreferencesKey("weight_kg")
         val HEIGHT = intPreferencesKey("height_cm")
         val GOAL = stringPreferencesKey("goal")
+        val TABATA = booleanPreferencesKey("tabata_enabled")
     }
 
     val profile: Flow<UserProfile> = context.profileDataStore.data.map { p ->
@@ -33,6 +34,12 @@ class ProfileRepository @Inject constructor(
                 ?.let { runCatching { WorkoutGoal.valueOf(it) }.getOrNull() }
                 ?: WorkoutGoal.HYPERTROPHY,
         )
+    }
+
+    val tabataEnabled: Flow<Boolean> = context.profileDataStore.data.map { it[Keys.TABATA] ?: false }
+
+    suspend fun setTabataEnabled(enabled: Boolean) {
+        context.profileDataStore.edit { it[Keys.TABATA] = enabled }
     }
 
     suspend fun save(profile: UserProfile) {

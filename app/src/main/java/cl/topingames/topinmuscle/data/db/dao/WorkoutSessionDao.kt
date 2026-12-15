@@ -25,6 +25,9 @@ interface WorkoutSessionDao {
     @Delete
     suspend fun deleteSession(session: WorkoutSessionEntity)
 
+    @Query("DELETE FROM workout_sessions WHERE id = :id")
+    suspend fun deleteById(id: String)
+
     // Streak: days with at least 1 session in last N days
     @Query("""
         SELECT COUNT(DISTINCT date(startTimeMs / 1000, 'unixepoch', 'localtime'))

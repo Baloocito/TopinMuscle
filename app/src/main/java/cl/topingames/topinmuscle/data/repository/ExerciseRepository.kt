@@ -34,6 +34,7 @@ internal data class ExerciseDto(
     @SerialName("duracion_set_seg") val duracionSetSeg: Int = 40,
     val tip: String = "",
     val pasos: List<String> = emptyList(),
+    val progresion: String? = null,
 )
 
 /**
@@ -82,6 +83,7 @@ class ExerciseRepository @Inject constructor(
             setDurationSeconds = duracionSetSeg,
             techniqueNotes = tip,
             steps = pasos,
+            harderVariantId = progresion,
             animationKey = id,
         )
     }
