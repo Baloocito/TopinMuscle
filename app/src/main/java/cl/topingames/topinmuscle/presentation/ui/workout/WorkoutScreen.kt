@@ -226,7 +226,7 @@ fun ExerciseCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     ) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Header
             Text(
                 exercise.exercise.name,
@@ -259,7 +259,8 @@ fun ExerciseCard(
                     dismissButton = { TextButton(onClick = { showVideoInfo = false }) { Text("Cancelar") } },
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 36.dp) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (exercise.exercise.steps.isNotEmpty()) {
                     TextButton(onClick = { showSteps = !showSteps }, contentPadding = PaddingValues(0.dp)) {
                         Text(if (showSteps) "▲ Ocultar pasos" else "▼ Cómo se hace")
@@ -269,6 +270,7 @@ fun ExerciseCard(
                     onClick = { showVideoInfo = true },
                     contentPadding = PaddingValues(0.dp),
                 ) { Text("▶ Ver video") }
+            }
             }
             if (showSteps) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -445,7 +447,7 @@ private fun TabataPanel(
     var remaining by remember { mutableStateOf(0) }
     var currentSet by remember { mutableStateOf(exercise.sets.indexOfFirst { !it.completed }.coerceAtLeast(0)) }
     var running by remember { mutableStateOf(false) }
-    val restSecs = exercise.restSeconds.coerceAtLeast(5)
+    var restSecs by rememberSaveable { mutableStateOf(listOf(15, 30, 45, 60, 90).minByOrNull { kotlin.math.abs(it - exercise.restSeconds) } ?: 45) }
     val doneCb by rememberUpdatedState(onSetDone)
 
     val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 100) }
@@ -502,12 +504,18 @@ private fun TabataPanel(
             Text("$remaining", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black, color = color)
         }
         if (phase == TabataPhase.IDLE) {
-            AssistChip(
-                onClick = { workSecs = when (workSecs) { 20 -> 30; 30 -> 40; 40 -> 45; else -> 20 } },
-                label = { Text("Trabajo: ${workSecs}s · Descanso: ${restSecs}s (toca para cambiar)") },
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AssistChip(
+                    onClick = { workSecs = when (workSecs) { 20 -> 30; 30 -> 40; 40 -> 45; else -> 20 } },
+                    label = { Text("Trabajo ${workSecs}s", maxLines = 1) },
+                )
+                AssistChip(
+                    onClick = { restSecs = when (restSecs) { 15 -> 30; 30 -> 45; 45 -> 60; 60 -> 90; else -> 15 } },
+                    label = { Text("Descanso ${restSecs}s", maxLines = 1) },
+                )
+            }
             Text(
-                "Haz todas las repeticiones que puedas en el tiempo. Suena un pitido en los últimos 3 segundos.",
+                "Toca los tiempos para cambiarlos. Haz todas las repeticiones que puedas; suena un pitido en los últimos 3 segundos.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

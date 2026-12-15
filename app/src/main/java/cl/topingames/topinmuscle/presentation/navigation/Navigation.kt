@@ -60,10 +60,16 @@ fun TopinMuscleNavHost() {
                             label = { Text(screen.label, style = MaterialTheme.typography.labelMedium) },
                             selected = selected,
                             onClick = {
-                                navController.navigate(screen.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
+                                if (screen == Screen.Home) {
+                                    // Volver a Inicio siempre: si ya está en la pila, sacamos todo lo de encima.
+                                    if (!navController.popBackStack(Screen.Home.route, false)) {
+                                        navController.navigate(Screen.Home.route) { launchSingleTop = true }
+                                    }
+                                } else {
+                                    navController.navigate(screen.route) {
+                                        popUpTo(Screen.Home.route) { inclusive = false }
+                                        launchSingleTop = true
+                                    }
                                 }
                             },
                             colors = NavigationBarItemDefaults.colors(

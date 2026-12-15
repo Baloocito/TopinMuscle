@@ -9,6 +9,9 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -26,6 +29,16 @@ fun RoutinesScreen(
     viewModel: RoutinesViewModel = hiltViewModel(),
 ) {
     val routines by viewModel.routines.collectAsStateWithLifecycle()
+    var toDelete by remember { mutableStateOf<cl.topingames.topinmuscle.domain.model.Routine?>(null) }
+    toDelete?.let { r ->
+        AlertDialog(
+            onDismissRequest = { toDelete = null },
+            title = { Text("¿Eliminar rutina?") },
+            text = { Text(r.name) },
+            confirmButton = { TextButton(onClick = { viewModel.delete(r); toDelete = null }) { Text("Eliminar") } },
+            dismissButton = { TextButton(onClick = { toDelete = null }) { Text("Cancelar") } },
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -76,7 +89,7 @@ fun RoutinesScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
-                            IconButton(onClick = { viewModel.delete(routine) }) {
+                            IconButton(onClick = { toDelete = routine }) {
                                 Icon(Icons.Default.Delete, "Eliminar", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Icon(Icons.Default.PlayArrow, null, tint = MaterialTheme.colorScheme.primary)
