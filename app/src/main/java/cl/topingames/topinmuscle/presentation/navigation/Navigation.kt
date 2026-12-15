@@ -22,6 +22,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import cl.topingames.topinmuscle.presentation.ui.history.HistoryScreen
 import cl.topingames.topinmuscle.presentation.ui.home.HomeScreen
+import cl.topingames.topinmuscle.presentation.ui.routines.RoutineEditScreen
 import cl.topingames.topinmuscle.presentation.ui.routines.RoutinesScreen
 import cl.topingames.topinmuscle.presentation.ui.settings.SettingsScreen
 import cl.topingames.topinmuscle.presentation.ui.workout.WorkoutScreen
@@ -29,6 +30,9 @@ import cl.topingames.topinmuscle.presentation.ui.workout.WorkoutScreen
 /** El entreno en curso es una pantalla aparte (sin barra inferior), no una pestaña. */
 const val SESSION_ROUTE = "session"
 fun sessionRoute(routineId: String) = "$SESSION_ROUTE/$routineId"
+
+const val EDIT_ROUTE = "edit"
+fun editRoute(routineId: String) = "$EDIT_ROUTE/$routineId"
 
 sealed class Screen(val route: String, val label: String, val icon: ImageVector) {
     object Home : Screen("home", "Inicio", Icons.Default.Home)
@@ -44,7 +48,7 @@ fun TopinMuscleNavHost() {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
-    val inSession = currentDestination?.route?.startsWith(SESSION_ROUTE) == true
+    val inSession = currentDestination?.route?.let { it.startsWith(SESSION_ROUTE) || it.startsWith(EDIT_ROUTE) } == true
 
     Scaffold(
         bottomBar = {
@@ -96,6 +100,10 @@ fun TopinMuscleNavHost() {
                 route = "$SESSION_ROUTE/{routineId}",
                 arguments = listOf(navArgument("routineId") { type = NavType.StringType }),
             ) { WorkoutScreen(navController) }
+            composable(
+                route = "$EDIT_ROUTE/{routineId}",
+                arguments = listOf(navArgument("routineId") { type = NavType.StringType }),
+            ) { RoutineEditScreen(navController) }
             composable(Screen.History.route) { HistoryScreen() }
             composable(Screen.Settings.route) { SettingsScreen() }
         }

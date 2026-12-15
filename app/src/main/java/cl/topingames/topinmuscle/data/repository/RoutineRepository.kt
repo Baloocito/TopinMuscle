@@ -29,6 +29,14 @@ class RoutineRepository @Inject constructor(
     suspend fun saveRoutine(routine: Routine) =
         routineDao.upsertRoutine(routine.toEntity())
 
+    /** Guarda cambios de una rutina existente conservando su fecha de creación y uso. */
+    suspend fun updateRoutine(routine: Routine) {
+        val old = routineDao.getRoutineById(routine.id)
+        val entity = routine.toEntity(old?.createdAt ?: System.currentTimeMillis())
+            .copy(lastUsedAt = old?.lastUsedAt, usageCount = old?.usageCount ?: 0)
+        routineDao.upsertRoutine(entity)
+    }
+
     suspend fun deleteRoutine(routine: Routine) =
         routineDao.deleteRoutine(routine.toEntity())
 
