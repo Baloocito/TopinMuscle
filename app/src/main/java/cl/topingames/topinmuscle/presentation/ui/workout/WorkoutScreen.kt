@@ -27,6 +27,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import cl.topingames.topinmuscle.domain.model.ActiveExercise
 import cl.topingames.topinmuscle.domain.model.ActiveSet
+import cl.topingames.topinmuscle.tabata.TabataConfig
+import cl.topingames.topinmuscle.tabata.TabataPhase
+import cl.topingames.topinmuscle.tabata.TabataState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,7 +44,12 @@ fun WorkoutScreen(
         onDispose { view.keepScreenOn = false }
     }
     val tabata by viewModel.tabataEnabled.collectAsStateWithLifecycle()
-    var autoRun by rememberSaveable { mutableStateOf(false) }
+    val tabataState by viewModel.tabataState.collectAsStateWithLifecycle()
+    val tabataConfig by viewModel.tabataConfig.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { }
 
     var confirmExit by remember { mutableStateOf(false) }
     BackHandler(enabled = state.activeWorkout != null && !state.isFinished) { confirmExit = true }
@@ -148,18 +156,20 @@ fun WorkoutScreen(
                                     exerciseIndex = workout.currentExerciseIndex,
                                     hint = state.hints[currentExercise.exercise.id],
                                     onCompleteSet = { e, i, r, w -> viewModel.completeSet(e, i, r, w) },
-                                    onTabataSet = { e, i, secs ->
-                                        viewModel.completeSet(e, i, secs, 0f, startRest = false, type = cl.topingames.topinmuscle.domain.model.SetType.TABATA)
-                                    },
                                     tabata = tabata,
                                     onToggleTabata = {
-                                        autoRun = false
+                                        if (!tabata && android.os.Build.VERSION.SDK_INT >= 33 &&
+                                            androidx.core.content.ContextCompat.checkSelfPermission(
+                                                context, android.Manifest.permission.POST_NOTIFICATIONS
+                                            ) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                                        ) notifPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
                                         viewModel.setTabata(!tabata)
                                     },
-                                    autoRun = autoRun,
-                                    onAutoRunChange = { autoRun = it },
-                                    nextExerciseName = workout.exercises.getOrNull(workout.currentExerciseIndex + 1)?.exercise?.name,
-                                    onExerciseFinished = viewModel::nextExercise,
+                                    tabataState = tabataState,
+                                    tabataConfig = tabataConfig,
+                                    onConfigChange = viewModel::setTabataConfig,
+                                    onStartTabata = viewModel::startTabata,
+                                    onStopTabata = viewModel::stopTabata,
                                 )
                             }
                         }
@@ -230,13 +240,13 @@ fun ExerciseCard(
     exerciseIndex: Int,
     hint: ExerciseHint?,
     onCompleteSet: (Int, Int, Int, Float) -> Unit,
-    onTabataSet: (Int, Int, Int) -> Unit,
     tabata: Boolean,
     onToggleTabata: () -> Unit,
-    autoRun: Boolean,
-    onAutoRunChange: (Boolean) -> Unit,
-    nextExerciseName: String?,
-    onExerciseFinished: () -> Unit,
+    tabataState: TabataState,
+    tabataConfig: TabataConfig,
+    onConfigChange: (TabataConfig) -> Unit,
+    onStartTabata: () -> Unit,
+    onStopTabata: () -> Unit,
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -330,7 +340,7 @@ fun ExerciseCard(
             )
 
             if (tabata) {
-                TabataPanel(exercise, exerciseIndex, onTabataSet, autoRun, onAutoRunChange, nextExerciseName, onExerciseFinished)
+                TabataPanel(exercise, exerciseIndex, tabataState, tabataConfig, onConfigChange, onStartTabata, onStopTabata)
             } else
             // Sets
             exercise.sets.forEachIndexed { setIdx, set ->
@@ -459,120 +469,85 @@ fun WorkoutFinishedScreen(
 }
 
 
-private enum class TabataPhase { IDLE, READY, WORK, REST, DONE }
-
 @Composable
 private fun TabataPanel(
     exercise: ActiveExercise,
     exerciseIndex: Int,
-    onSetDone: (Int, Int, Int) -> Unit,
-    autoRun: Boolean,
-    onAutoRunChange: (Boolean) -> Unit,
-    nextExerciseName: String?,
-    onExerciseFinished: () -> Unit,
+    state: TabataState,
+    config: TabataConfig,
+    onConfigChange: (TabataConfig) -> Unit,
+    onStart: () -> Unit,
+    onStop: () -> Unit,
 ) {
-    var workSecs by rememberSaveable { mutableStateOf(30) }
-    var restSecs by rememberSaveable { mutableStateOf(listOf(15, 30, 45, 60, 90).minByOrNull { kotlin.math.abs(it - exercise.restSeconds) } ?: 45) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val total = exercise.sets.size
     val allDone = exercise.sets.all { it.completed }
-    var phase by remember { mutableStateOf(if (allDone) TabataPhase.DONE else TabataPhase.IDLE) }
-    var remaining by remember { mutableStateOf(0) }
-    var currentSet by remember { mutableStateOf(exercise.sets.indexOfFirst { !it.completed }.coerceAtLeast(0)) }
-    val startedByAuto = remember { autoRun && !allDone }
-    var running by remember { mutableStateOf(startedByAuto) }
-    val doneCb by rememberUpdatedState(onSetDone)
-    val finishedCb by rememberUpdatedState(onExerciseFinished)
-
-    val tone = remember { ToneGenerator(AudioManager.STREAM_MUSIC, 100) }
-    DisposableEffect(Unit) { onDispose { tone.release() } }
-
-    LaunchedEffect(running) {
-        if (!running) return@LaunchedEffect
-        val total = exercise.sets.size
-        suspend fun countdown(p: TabataPhase, secs: Int) {
-            phase = p
-            remaining = secs
-            while (remaining > 0) {
-                if (remaining <= 3) tone.startTone(ToneGenerator.TONE_PROP_BEEP, 120)
-                delay(1000)
-                remaining--
-            }
-        }
-        countdown(TabataPhase.READY, if (startedByAuto) 3 else 5)
-        while (currentSet < total) {
-            tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 400)
-            countdown(TabataPhase.WORK, workSecs)
-            tone.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 600)
-            doneCb(exerciseIndex, currentSet, workSecs)
-            currentSet++
-            if (currentSet < total) countdown(TabataPhase.REST, restSecs)
-        }
-        tone.startTone(ToneGenerator.TONE_CDMA_ABBR_ALERT, 1000)
-        if (nextExerciseName != null) countdown(TabataPhase.REST, restSecs)
-        phase = TabataPhase.DONE
-        running = false
-        onAutoRunChange(nextExerciseName != null)
-        finishedCb()   // pasa solo al siguiente (o termina el entreno)
-    }
-
+    val running = state.running && state.exerciseIndex == exerciseIndex
+    val phase = if (running) state.phase else TabataPhase.IDLE
+    val shownSet = if (running) state.setIndex else exercise.sets.indexOfFirst { !it.completed }.coerceAtLeast(0)
     val color = when (phase) {
         TabataPhase.WORK -> MaterialTheme.colorScheme.primary
         TabataPhase.REST -> MaterialTheme.colorScheme.tertiary
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
-    val resting = phase == TabataPhase.REST
-    val afterLastSet = resting && currentSet >= exercise.sets.size
+    val afterLastSet = phase == TabataPhase.REST && state.setIndex >= total
+
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
-            when (phase) {
-                TabataPhase.IDLE -> "Serie ${currentSet + 1} de ${exercise.sets.size}"
-                TabataPhase.READY -> "¡PREPÁRATE!"
-                TabataPhase.WORK -> "¡TRABAJA! · serie ${currentSet + 1} de ${exercise.sets.size}"
-                TabataPhase.REST ->
-                    if (afterLastSet) "DESCANSA · sigue: ${nextExerciseName ?: ""}"
-                    else "DESCANSA · sigue la serie ${currentSet + 1}"
-                TabataPhase.DONE -> "¡Ejercicio listo!"
+            when {
+                phase == TabataPhase.READY -> "¡PREPÁRATE!"
+                phase == TabataPhase.WORK -> "¡TRABAJA! · serie ${shownSet + 1} de $total"
+                afterLastSet -> "DESCANSA · sigue: ${state.nextName ?: ""}"
+                phase == TabataPhase.REST -> "DESCANSA · sigue la serie ${shownSet + 1}"
+                allDone -> "¡Ejercicio listo!"
+                else -> "Serie ${shownSet + 1} de $total"
             },
             style = MaterialTheme.typography.titleMedium,
             color = color,
         )
-        if (phase != TabataPhase.IDLE && phase != TabataPhase.DONE) {
-            Text("$remaining", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black, color = color)
-        }
-        if (phase == TabataPhase.IDLE) {
+        if (running) {
+            Text("${state.remaining}", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black, color = color)
+        } else if (!allDone) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AssistChip(
-                    onClick = { workSecs = when (workSecs) { 20 -> 30; 30 -> 40; 40 -> 45; else -> 20 } },
-                    label = { Text("Trabajo ${workSecs}s", maxLines = 1) },
+                    onClick = {
+                        val w = when (config.workSecs) { 20 -> 30; 30 -> 40; 40 -> 45; else -> 20 }
+                        onConfigChange(config.copy(workSecs = w))
+                    },
+                    label = { Text("Trabajo ${config.workSecs}s", maxLines = 1) },
                 )
                 AssistChip(
-                    onClick = { restSecs = when (restSecs) { 15 -> 30; 30 -> 45; 45 -> 60; 60 -> 90; else -> 15 } },
-                    label = { Text("Descanso ${restSecs}s", maxLines = 1) },
+                    onClick = {
+                        val r = when (config.restSecs) { 15 -> 30; 30 -> 45; 45 -> 60; 60 -> 90; else -> 15 }
+                        onConfigChange(config.copy(restSecs = r))
+                    },
+                    label = { Text("Descanso ${config.restSecs}s", maxLines = 1) },
                 )
             }
             Text(
-                "Toca los tiempos para cambiarlos. Haz todas las repeticiones que puedas; suena un pitido en los últimos 3 segundos. Al terminar pasa solo al siguiente ejercicio.",
+                "Toca los tiempos para cambiarlos. Haz todas las repeticiones que puedas; suena un pitido en los últimos 3 segundos. Pasa solo al siguiente ejercicio y sigue con la pantalla apagada o en otra app (se ve en una ventana pequeña y en la notificación).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        if (phase != TabataPhase.DONE) {
-            Button(
+            TextButton(
                 onClick = {
-                    if (running) {
-                        running = false
-                        phase = TabataPhase.IDLE
-                        onAutoRunChange(false)
-                    } else {
-                        onAutoRunChange(true)
-                        running = true
-                    }
+                    context.startActivity(
+                        android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            .setData(android.net.Uri.parse("package:" + context.packageName))
+                    )
                 },
+                contentPadding = PaddingValues(0.dp),
+            ) { Text("Ajustes de la app (notificaciones y batería)", style = MaterialTheme.typography.labelSmall) }
+        }
+        if (!allDone || running) {
+            Button(
+                onClick = { if (running) onStop() else onStart() },
                 modifier = Modifier.fillMaxWidth(),
-            ) { Text(if (running) "Detener" else if (currentSet > 0) "Continuar" else "Empezar") }
+            ) { Text(if (running) "Detener" else if (shownSet > 0) "Continuar" else "Empezar") }
         }
     }
 }

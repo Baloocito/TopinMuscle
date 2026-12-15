@@ -7,7 +7,10 @@ import cl.topingames.topinmuscle.data.repository.ExerciseRepository
 import cl.topingames.topinmuscle.data.repository.ProfileRepository
 import cl.topingames.topinmuscle.data.repository.RoutineRepository
 import cl.topingames.topinmuscle.data.repository.WorkoutSessionRepository
+import android.content.Context
 import cl.topingames.topinmuscle.domain.model.*
+import cl.topingames.topinmuscle.tabata.*
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
@@ -35,6 +38,9 @@ class WorkoutViewModel @Inject constructor(
     private val exerciseRepo: ExerciseRepository,
     private val sessionRepo: WorkoutSessionRepository,
     private val profileRepo: ProfileRepository,
+    private val tabataHolder: TabataStateHolder,
+    private val tabataSound: TabataSound,
+    @ApplicationContext private val appContext: Context,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -46,8 +52,88 @@ class WorkoutViewModel @Inject constructor(
     val tabataEnabled: StateFlow<Boolean> = profileRepo.tabataEnabled
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val tabataState: StateFlow<TabataState> = tabataHolder.state
+    val tabataConfig: StateFlow<TabataConfig> = tabataHolder.config
+
     fun setTabata(enabled: Boolean) {
+        if (!enabled) stopTabata()
         viewModelScope.launch { profileRepo.setTabataEnabled(enabled) }
+    }
+
+    fun setTabataConfig(config: TabataConfig) = tabataHolder.setConfig(config)
+
+    private var tabataJob: Job? = null
+
+    init {
+        // "Detener" desde la notificación
+        viewModelScope.launch { tabataHolder.stopRequests.collect { stopTabata() } }
+    }
+
+    /** Arranca el Tabata del ejercicio actual y sigue solo con los demás ejercicios. */
+    fun startTabata() {
+        if (_uiState.value.activeWorkout == null) return
+        tabataJob?.cancel()
+        val cfg = tabataHolder.config.value
+        tabataHolder.set(TabataState(running = true, phase = TabataPhase.READY, remaining = 5))
+        TabataService.start(appContext)
+        tabataJob = viewModelScope.launch { runTabata(cfg.workSecs, cfg.restSecs) }
+    }
+
+    fun stopTabata() {
+        tabataJob?.cancel()
+        tabataJob = null
+        tabataHolder.reset()
+    }
+
+    private suspend fun runTabata(work: Int, rest: Int) {
+        var ready = 5
+        while (true) {
+            val w = _uiState.value.activeWorkout ?: break
+            val exIdx = w.currentExerciseIndex
+            val ex = w.exercises.getOrNull(exIdx) ?: break
+            val total = ex.sets.size
+            val next = w.exercises.getOrNull(exIdx + 1)?.exercise?.name
+            var set = ex.sets.indexOfFirst { !it.completed }.let { if (it < 0) total else it }
+
+            suspend fun countdown(phase: TabataPhase, secs: Int, setIdx: Int) {
+                for (r in secs downTo 1) {
+                    tabataHolder.set(
+                        TabataState(true, phase, r, exIdx, setIdx, total, ex.exercise.name, next)
+                    )
+                    if (r <= 3) tabataSound.tick()
+                    delay(1000)
+                }
+            }
+
+            if (set < total) {
+                countdown(TabataPhase.READY, ready, set)
+                while (set < total) {
+                    tabataSound.start()
+                    countdown(TabataPhase.WORK, work, set)
+                    tabataSound.end()
+                    completeSet(exIdx, set, work, 0f, startRest = false, type = SetType.TABATA)
+                    set++
+                    if (set < total) countdown(TabataPhase.REST, rest, set)
+                }
+                tabataSound.exerciseDone()
+            }
+            if (next == null) {
+                tabataHolder.reset()
+                finishWorkout()
+                return
+            }
+            countdown(TabataPhase.REST, rest, total)
+            ready = 3
+            nextExercise()
+        }
+        tabataHolder.reset()
+    }
+
+    override fun onCleared() {
+        tabataJob?.cancel()
+        tabataHolder.reset()
+        tabataSound.release()
+        super.onCleared()
     }
 
     private var restTimerJob: Job? = null
